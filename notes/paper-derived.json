@@ -1,0 +1,29 @@
+{
+ "coherence_mean_raw": 0.2764,
+ "coherence_mean_cal": 0.5078,
+ "gain_mean_raw_db": 25.62,
+ "gain_mean_cal_db": 31.12,
+ "ripple_period_ns": 4.25,
+ "ripple_teeth_m": [
+  0.6375,
+  1.275,
+  1.9125,
+  2.55
+ ],
+ "counter_model": {
+  "g": 0.591,
+  "g_at_ridge": 0.552,
+  "Q_A_at_0p30": 10.58,
+  "pred_ridge_height": 9.41,
+  "obs_ridge_height": 9.85,
+  "ridge_resid_db": 0.4,
+  "resid_0p25": -0.38,
+  "resid_0p30": 0.0,
+  "resid_0p35": -0.37,
+  "resid_0p40": -0.6
+ },
+ "off_comb_m": {
+  "A": 0.277,
+  "B": 0.005
+ }
+}
