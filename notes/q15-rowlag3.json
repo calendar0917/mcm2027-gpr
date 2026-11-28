@@ -1,0 +1,43 @@
+{
+ "window_ns": [
+  6e-09,
+  1.2e-08
+ ],
+ "ref": "in-row TX channel 27 for row 4, lowest-lag channel otherwise",
+ "row4": {
+  "chan": [
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   31
+  ],
+  "lag_ns": [
+   3.75,
+   4.12,
+   5.54,
+   5.71,
+   4.58,
+   4.08,
+   3.58
+  ],
+  "coh": [
+   0.61,
+   0.65,
+   0.71,
+   0.54,
+   0.55,
+   0.64,
+   0.61
+  ]
+ },
+ "slope_dx2_ns_per_m2_mean": -3.511865522539099,
+ "slope_dx2_ns_per_m2_median": -0.9110787172011694,
+ "slope_dx2_ns_per_m2_std": 17.80211411610391,
+ "theory_xOz": 2.6246719160104988,
+ "within_row_spread_ns_mean": 2.7682291666666665,
+ "within_row_spread_ns_median": 2.8125,
+ "resid_ns_mean": 0.46818875973921154
+}

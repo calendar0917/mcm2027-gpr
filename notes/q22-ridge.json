@@ -1,0 +1,50 @@
+{
+ "row4_face_A_1p27": {
+  "slope": -0.00379,
+  "intercept_cm": 129.65,
+  "resid_cm": 1.39,
+  "strike_deg": -0.22,
+  "n_cols": 137,
+  "depth_at_x0_cm": 129.65,
+  "depth_range_cm": [
+   123.0,
+   137.0
+  ]
+ },
+ "row4_face_S_0p63": {
+  "slope": 0.00387,
+  "intercept_cm": 64.44,
+  "resid_cm": 2.82,
+  "strike_deg": 0.22,
+  "n_cols": 115,
+  "depth_at_x0_cm": 64.44,
+  "depth_range_cm": [
+   50.0,
+   73.0
+  ]
+ },
+ "row3_face_A_1p27": {
+  "slope": 0.00086,
+  "intercept_cm": 129.91,
+  "resid_cm": 0.4,
+  "strike_deg": 0.05,
+  "n_cols": 130,
+  "depth_at_x0_cm": 129.91,
+  "depth_range_cm": [
+   127.0,
+   139.0
+  ]
+ },
+ "row3_face_S_0p63": {
+  "slope": 0.04575,
+  "intercept_cm": 57.9,
+  "resid_cm": 4.32,
+  "strike_deg": 2.62,
+  "n_cols": 85,
+  "depth_at_x0_cm": 57.9,
+  "depth_range_cm": [
+   50.0,
+   74.0
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "row4_single_shot": {
+  "lags_ns": [
+   8.432,
+   8.658,
+   8.672,
+   8.578,
+   8.417,
+   8.184,
+   8.146
+  ],
+  "amp_dB_rel": [
+   -0.27,
+   -0.81,
+   0.0,
+   -3.87,
+   -4.89,
+   -6.19,
+   -1.28
+  ],
+  "spread_ns": 0.526
+ },
+ "row4_lag_at_tx": 7.085,
+ "within_row_lag_spread_ns_mean": 1.7213943586991423,
+ "within_row_lag_spread_ns_max": 5.917685449264064,
+ "within_row_lag_spread_samples_mean": 6.885577434796569,
+ "slope_dx2_ns_per_m2_mean": 4.047517614344971,
+ "slope_dx2_ns_per_m2_std": 13.004187270030501,
+ "slope_dz2_ns_per_m2_mean": -0.01072513090474871,
+ "slope_dz2_ns_per_m2_std": 0.03006771852160626,
+ "theory_xOz_slope_ns_per_m2": 2.6246719160104988,
+ "theory_yOz_slope_ns_per_m2": 1.3123359580052494,
+ "pred_spread_xOz_ns_for_full_row": 0.6301837270341207,
+ "verdict": "within-row lag spread of the 1.27 m return: 0.53 ns (2.1 samples) in row 4, mean 1.72 ns (6.9 samples) over 64 row-shots; slope is on dx^2 (xOz) not dz^2 (yOz)"
+}
