@@ -1,0 +1,57 @@
+{
+ "n_shots": 33,
+ "A": {
+  "band": [
+   0.36,
+   0.51
+  ],
+  "floor_single": 2.2017,
+  "floor_coh": 2.4245,
+  "peak_single": 3.51923,
+  "peak_coh": 3.17151,
+  "gain_floor_db": 0.84,
+  "gain_peak_db": -0.9,
+  "net_db": -1.74,
+  "coh_factor_at_peak": 0.929,
+  "y_peak": 0.39,
+  "snr_coh_db": 2.33,
+  "snr_single_db": 4.07,
+  "phasor_mag": 0.929
+ },
+ "B": {
+  "band": [
+   1.15,
+   1.35
+  ],
+  "floor_single": 4.37185,
+  "floor_coh": 4.42445,
+  "peak_single": 6.22522,
+  "peak_coh": 6.20351,
+  "gain_floor_db": 0.1,
+  "gain_peak_db": -0.03,
+  "net_db": -0.13,
+  "coh_factor_at_peak": 0.997,
+  "y_peak": 1.27,
+  "snr_coh_db": 2.94,
+  "snr_single_db": 3.07,
+  "phasor_mag": 0.997
+ },
+ "ctrl": {
+  "band": [
+   0.28,
+   0.32
+  ],
+  "floor_single": 3.37332,
+  "floor_coh": 3.19552,
+  "peak_single": 4.06061,
+  "peak_coh": 3.53192,
+  "gain_floor_db": -0.47,
+  "gain_peak_db": -1.21,
+  "net_db": -0.74,
+  "coh_factor_at_peak": 0.923,
+  "y_peak": 0.29,
+  "snr_coh_db": 0.87,
+  "snr_single_db": 1.61,
+  "phasor_mag": 0.923
+ }
+}

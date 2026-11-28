@@ -1,0 +1,53 @@
+{
+ "A": {
+  "band": [
+   0.36,
+   0.51
+  ],
+  "y_nominal": 0.435,
+  "slope_samples_per_m2": -0.107,
+  "slope_ns_per_m2": -0.027,
+  "slope_sd_ns_per_m2": 0.009,
+  "residual_ns": 0.003,
+  "Y_from_curvature": 0.441,
+  "curvature_expected_1perm2_ns": 1.916,
+  "zero_curvature_slope_ns": -1.916,
+  "plane_slope_at_y0": 1.916,
+  "plane_slope_at_0p47": 1.773,
+  "plane_slope_at_1p38": 0.604
+ },
+ "B": {
+  "band": [
+   1.15,
+   1.35
+  ],
+  "y_nominal": 1.25,
+  "slope_samples_per_m2": -0.137,
+  "slope_ns_per_m2": -0.034,
+  "slope_sd_ns_per_m2": 0.014,
+  "residual_ns": 0.004,
+  "Y_from_curvature": 1.318,
+  "curvature_expected_1perm2_ns": 0.667,
+  "zero_curvature_slope_ns": -0.667,
+  "plane_slope_at_y0": 0.667,
+  "plane_slope_at_0p47": 1.773,
+  "plane_slope_at_1p38": 0.604
+ },
+ "ctrl": {
+  "band": [
+   0.28,
+   0.32
+  ],
+  "y_nominal": 0.3,
+  "slope_samples_per_m2": NaN,
+  "slope_ns_per_m2": NaN,
+  "slope_sd_ns_per_m2": NaN,
+  "residual_ns": 0.0,
+  "Y_from_curvature": NaN,
+  "curvature_expected_1perm2_ns": 2.778,
+  "zero_curvature_slope_ns": -2.778,
+  "plane_slope_at_y0": 2.778,
+  "plane_slope_at_0p47": 1.773,
+  "plane_slope_at_1p38": 0.604
+ }
+}

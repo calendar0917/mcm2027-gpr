@@ -1,0 +1,25 @@
+{
+ "band": [
+  1.8,
+  2.0
+ ],
+ "y_inj": 1.9,
+ "stable": {
+  "gain_floor_db": -1.1,
+  "gain_peak_db": -0.0,
+  "net_db": 1.09,
+  "phasor": 1.0
+ },
+ "random": {
+  "gain_floor_db": -1.1,
+  "gain_peak_db": -18.88,
+  "net_db": -17.78,
+  "phasor": 1.0
+ },
+ "base": {
+  "gain_floor_db": -1.06,
+  "gain_peak_db": -1.05,
+  "net_db": 0.01,
+  "phasor": 1.0
+ }
+}
