@@ -3,7 +3,9 @@ geometry.  Phase-insensitive, so it is immune to the residual per-channel phase 
 that invalidated the narrowband coherent migration.
 
 Model: point-target bistatic delay  tau = (|Tx-P| + |P-Rx|)/c  on the *apparent* depth
-grid; the validated constant +c/(2B) offset is applied when reporting.
+grid; OFFSET is an EMPIRICAL zero point (not c/(2B), which happens to be 10.7 cm):
+the injection self-test proves the operator itself is +1 cm, so the -11.4 cm on the 20
+ranging groups is a hardware/ reference-plane delay zero (0.74-0.76 ns).
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -11,7 +13,8 @@ import numpy as np
 import geo_att3 as G
 
 C0, FS, NP = 3e8, 4e9, 4000
-OFFSET = 0.107           # empirical + c/(2B), validated: -11.15 +- 1.24 cm on 20 ranging groups
+OFFSET = 0.114           # empirical zero point: 20 ranging groups give -11.38 +- 1.64 cm (V0)
+                         # and -11.22 +- 1.89 cm (V2); injection test adds +1 cm; = 0.76 ns = 3.0 samples
 
 
 def _stage(n, scene='wall'):
