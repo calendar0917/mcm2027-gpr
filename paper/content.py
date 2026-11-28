@@ -757,7 +757,7 @@ A(('p', 'For the wall scene we report a front wall A at 0.47 $\\pm$ 0.06 m, esta
         'ranging batch, so neither band contains a clean plane echo and both depths are estimates of features rather '
         'than confirmed surfaces. We prefer to state that than to report two walls with false confidence. For '
         'the metal scene we report that no laterally localised target is resolved, that the metal objects add a '
-        'stage-invariant response at 1.87 m apparent (1.98 m corrected), and that a synthetic point target imaged '
+        'stage-invariant response at 1.87 m apparent, and that a synthetic point target imaged '
         'through the same chain is recovered at 60.0 $\\pm$ 8.1 cm against an injected 60 cm, which is what makes '
         'the null result attributable to the scene rather than to the operator.'))
 A(('p', 'The most useful negative results are that a narrowband phasor migration produced a scene-independent ridge, '
