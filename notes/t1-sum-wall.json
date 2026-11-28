@@ -1,0 +1,34 @@
+{
+ "near": {
+  "y_med": 0.26,
+  "slope": -0.149,
+  "ang_deg": -8.46,
+  "mode_y": 0.26,
+  "mode_frac": 0.83,
+  "slope_mode": 0.0
+ },
+ "mid": {
+  "y_med": 1.1,
+  "slope": 0.02,
+  "ang_deg": 1.13,
+  "mode_y": 1.1,
+  "mode_frac": 0.88,
+  "slope_mode": -0.0
+ },
+ "far": {
+  "y_med": 1.14,
+  "slope": 0.02,
+  "ang_deg": 1.16,
+  "mode_y": 1.14,
+  "mode_frac": 0.35,
+  "slope_mode": -0.0
+ },
+ "far2": {
+  "y_med": 1.66,
+  "slope": -0.041,
+  "ang_deg": -2.35,
+  "mode_y": 1.62,
+  "mode_frac": 0.48,
+  "slope_mode": 0.0
+ }
+}
