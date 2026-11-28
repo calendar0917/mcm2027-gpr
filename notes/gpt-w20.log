@@ -1,0 +1,13 @@
+start: model='极高' assistant=0
+composer chars: 5457 (prompt 5359)
+    60s  chars=0 busy=True
+   120s  chars=0 busy=True
+   180s  chars=0 busy=True
+   240s  chars=0 busy=True
+   300s  chars=0 busy=True
+   360s  chars=0 busy=True
+   420s  chars=0 busy=True
+   481s  chars=0 busy=True
+   541s  chars=0 busy=True
+   601s  chars=0 busy=False
+   661s  chars=0 busy=False

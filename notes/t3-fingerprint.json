@@ -1,0 +1,42 @@
+{
+ "wall_B_1.27": {
+  "beta": -0.506287820093729,
+  "c0_cm": 130.8,
+  "spread_cm": 5.02,
+  "resid_cm": 3.85,
+  "pred_ripple_beta": -0.096,
+  "median_y_cm": 127.1
+ },
+ "wall_A_0.33": {
+  "beta": 0.5076966290104377,
+  "c0_cm": 29.1,
+  "spread_cm": 5.78,
+  "resid_cm": 5.78,
+  "pred_ripple_beta": -0.429,
+  "median_y_cm": 29.7
+ },
+ "metal_1.23": {
+  "beta": -0.37723433114169136,
+  "c0_cm": 125.9,
+  "spread_cm": 5.08,
+  "resid_cm": 4.45,
+  "pred_ripple_beta": -0.099,
+  "median_y_cm": 123.6
+ },
+ "metal_1.87": {
+  "beta": -1.0052233656535527,
+  "c0_cm": 192.8,
+  "spread_cm": 6.56,
+  "resid_cm": 5.2,
+  "pred_ripple_beta": -0.065,
+  "median_y_cm": 187.1
+ },
+ "empty_1.23": {
+  "beta": -0.2190075642767187,
+  "c0_cm": 123.6,
+  "spread_cm": 4.47,
+  "resid_cm": 4.04,
+  "pred_ripple_beta": -0.101,
+  "median_y_cm": 123.0
+ }
+}
