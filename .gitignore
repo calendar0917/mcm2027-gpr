@@ -1,4 +1,5 @@
-data/
-.venv/
 __pycache__/
-*.pyc
+scratch/*.npy
+scratch/*.pkl
+.venv/
+data/
