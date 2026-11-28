@@ -1,0 +1,35 @@
+{
+  "calibrated_complex_chain_selfcheck": {
+    "coherence_direct_window_raw_median": 0.300,
+    "coherence_direct_window_cal_median": 0.467,
+    "coherence_range_raw": [0.153, 0.349],
+    "coherence_range_cal": [0.338, 0.768],
+    "empty_field_coh_raw": 0.196, "empty_field_coh_cal": 0.629,
+    "wall_coh_raw": 0.306, "wall_coh_cal": 0.432,
+    "att3_shot_coh_raw": 0.173, "att3_shot_coh_cal": 0.699,
+    "gain_63ch_raw_dB": 26.59, "gain_63ch_cal_dB": 31.06,
+    "gain_63ch_cal_range_dB": [27.55, 34.42],
+    "gain_63ch_theory_dB": 36.02,
+    "residual_cause": "27 ps delay jitter x sigma_f=0.4 GHz -> coherence ~0.86"
+  },
+  "q2_1_range_gain": {
+    "model": "echo amplitude ~ y^-alpha on 20 wall records",
+    "alpha_fitted": 0.79,
+    "gain_form": "g(tau)=(max(tau,tau0)/tau0)^0.79, tau0=2 ns"
+  },
+  "q2_2_section": {
+    "row": 4, "row_height_cm": 47.5,
+    "front_wall_error_cm_no_gain": {"mean": 1.15, "std": 5.04, "max": 9.0},
+    "front_wall_error_cm_with_gain": {"mean": 1.55, "std": 3.67, "max": 9.0},
+    "stack_peak_y_cm": 104.0,
+    "lateral_fwhm_m": {"62cm": [0.22, 0.54], "91cm": 0.48},
+    "lateral_theory_m": {"62cm": 0.25, "91cm": 0.35},
+    "image_dynamic_range_dB": 25
+  },
+  "q3_1_wall_depth": {
+    "reflectors_cm": [26, 130],
+    "dynamic_range_dB": 21.4,
+    "semi_thickness_cm_estimate": 22.5,
+    "note": "33 shots are repeat acquisitions with a fixed array (not a 5 cm scan)"
+  }
+}
