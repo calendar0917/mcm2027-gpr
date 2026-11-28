@@ -33,3 +33,118 @@
     "note": "33 shots are repeat acquisitions with a fixed array (not a 5 cm scan)"
   }
 }
+{
+ "single_shot": [
+  {
+   "y_m": 0.215,
+   "level": 0.79,
+   "width3dB_cm": 12.0,
+   "prom": 0.19
+  },
+  {
+   "y_m": 0.255,
+   "level": 0.85,
+   "width3dB_cm": 12.0,
+   "prom": 0.31
+  },
+  {
+   "y_m": 0.4,
+   "level": 0.41,
+   "width3dB_cm": 29.0,
+   "prom": 0.16
+  },
+  {
+   "y_m": 0.63,
+   "level": 0.47,
+   "width3dB_cm": 18.0,
+   "prom": 0.38
+  },
+  {
+   "y_m": 1.235,
+   "level": 0.86,
+   "width3dB_cm": 24.0,
+   "prom": 0.17
+  },
+  {
+   "y_m": 1.27,
+   "level": 1.0,
+   "width3dB_cm": 22.0,
+   "prom": 0.99
+  },
+  {
+   "y_m": 1.31,
+   "level": 1.0,
+   "width3dB_cm": 22.0,
+   "prom": 0.25
+  },
+  {
+   "y_m": 1.345,
+   "level": 0.85,
+   "width3dB_cm": 24.0,
+   "prom": 0.17
+  }
+ ],
+ "mean33": [
+  {
+   "y_m": 0.215,
+   "level": 0.88,
+   "width3dB_cm": 12.0,
+   "prom": 0.24
+  },
+  {
+   "y_m": 0.255,
+   "level": 0.94,
+   "width3dB_cm": 11.0,
+   "prom": 0.34
+  },
+  {
+   "y_m": 0.295,
+   "level": 0.69,
+   "width3dB_cm": 13.0,
+   "prom": 0.11
+  },
+  {
+   "y_m": 0.4,
+   "level": 0.46,
+   "width3dB_cm": 27.0,
+   "prom": 0.18
+  },
+  {
+   "y_m": 0.63,
+   "level": 0.54,
+   "width3dB_cm": 18.0,
+   "prom": 0.5
+  },
+  {
+   "y_m": 1.235,
+   "level": 0.86,
+   "width3dB_cm": 26.0,
+   "prom": 0.16
+  },
+  {
+   "y_m": 1.27,
+   "level": 1.0,
+   "width3dB_cm": 22.0,
+   "prom": 0.98
+  },
+  {
+   "y_m": 1.31,
+   "level": 1.0,
+   "width3dB_cm": 22.0,
+   "prom": 0.25
+  },
+  {
+   "y_m": 1.345,
+   "level": 0.85,
+   "width3dB_cm": 26.0,
+   "prom": 0.16
+  }
+ ],
+ "dyn_range_dB": 15.3,
+ "abs_offset_m": {
+  "mean": -0.022,
+  "std": 0.012,
+  "max": 0.05,
+  "source": "20 ranging records, true 42-121cm"
+ }
+}
