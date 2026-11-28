@@ -7,7 +7,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.section import WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
-from demath import demath
+from demath import demath, SUB_ON, SUB_OFF, SUP_ON, SUP_OFF
 
 BODY_PT = 10.5
 FIGW = 15.5          # cm usable width
@@ -35,22 +35,49 @@ def body_fmt(p, space=3, first=0.0, align='just'):
         WD_ALIGN_PARAGRAPH.CENTER if align == 'center' else WD_ALIGN_PARAGRAPH.LEFT)
 
 
+MARK = {SUB_ON: 1, SUP_ON: 2, SUB_OFF: 0, SUP_OFF: 0}
+
+
+def emit(p, text, size=BODY_PT, bold=None, italic=None, mono=False):
+    """Add runs, turning the layout markers into real Word sub/superscript runs."""
+    kind = 0
+    buf = ''
+    def flush():
+        nonlocal buf
+        if not buf:
+            return
+        r = p.add_run(buf)
+        set_font(r, size - (1.0 if mono else 0), bold=bold, italic=italic,
+                 name='Consolas' if mono else 'Times New Roman')
+        if kind == 1:
+            r.font.subscript = True
+        elif kind == 2:
+            r.font.superscript = True
+        buf = ''
+    for ch in text:
+        if ch in MARK:
+            flush()
+            kind = MARK[ch]
+        else:
+            buf += ch
+    flush()
+
+
 def rich(p, text, size=BODY_PT):
-    """**bold**, *italic*, `mono` inline markup."""
+    """**bold**, *italic*, `mono` inline markup, plus layout sub/superscripts."""
     import re
     text = demath(text)
-    toks = re.split(r'(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)', text)
-    for t in toks:
+    for t in re.split(r'(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)', text):
         if not t:
             continue
         if t.startswith('**') and t.endswith('**'):
-            set_font(p.add_run(t[2:-2]), size, bold=True)
+            emit(p, t[2:-2], size, bold=True)
         elif t.startswith('`') and t.endswith('`'):
-            set_font(p.add_run(t[1:-1]), size - 1.0, name='Consolas')
+            emit(p, t[1:-1], size, mono=True)
         elif t.startswith('*') and t.endswith('*') and len(t) > 2:
-            set_font(p.add_run(t[1:-1]), size, italic=True)
+            emit(p, t[1:-1], size, italic=True)
         else:
-            set_font(p.add_run(t), size)
+            emit(p, t, size)
 
 
 def add_page_number(section, fmt='%d'):
@@ -81,14 +108,14 @@ def make_table(doc, cap, cols, rows, widths=None, fs=8.0, note=None):
         hdr[i].text = ''
         pp = hdr[i].paragraphs[0]
         body_fmt(pp, space=1, align='center')
-        set_font(pp.add_run(demath(c)), fs, bold=True)
+        emit(pp, demath(c), fs, bold=True)
     for row in rows:
         cells = t.add_row().cells
         for i, v in enumerate(row):
             cells[i].text = ''
             pp = cells[i].paragraphs[0]
             body_fmt(pp, space=1, align='center' if i else 'left')
-            set_font(pp.add_run(demath(str(v))), fs)
+            emit(pp, demath(str(v)), fs)
     if widths:
         for i, w in enumerate(widths):
             for row in t.rows:

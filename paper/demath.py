@@ -11,15 +11,17 @@ SYM = {
     r'\mu': 'µ', r'\pi': 'π', r'\rho': 'ρ', r'\sigma': 'σ', r'\tau': 'τ',
     r'\phi': 'φ', r'\varphi': 'φ', r'\omega': 'ω', r'\Delta': 'Δ', r'\Sigma': 'Σ',
     r'\Omega': 'Ω', r'\sum': 'Σ', r'\int': '∫', r'\partial': '∂', r'\in': '∈',
-    r'\setminus': '∖', r'\ldots': '…', r'\dots': '…', r'\quad': '  ', r'\qquad': '    ',
+    r'\setminus': '\\', r'\ldots': '…', r'\dots': '…', r'\quad': '  ', r'\qquad': '    ',
     r'\,': ' ', r'\;': ' ', r'\!': '', r'\\': ' ', r'\left': '', r'\right': '',
     r'\exp': 'exp', r'\log': 'log', r'\max': 'max', r'\min': 'min', r'\mathrm': '',
     r'\mathcal': '', r'\tilde': '', r'\hat': '',
 }
-SUP_SRC = '0123456789+-()nl'
-SUP = str.maketrans(SUP_SRC, '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ⁿˡ')
-SUB_SRC = '0123456789+-aeijklmnoprstuvxy'
-SUB = str.maketrans(SUB_SRC, '₀₁₂₃₄₅₆₇₈₉₊₋ₐₑᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ')
+SUP_SRC = ''
+SUP = None
+SUB_SRC = ''
+SUB = None
+# layout markers: small raised / lowered text, resolved by each renderer
+SUB_ON, SUB_OFF, SUP_ON, SUP_OFF = '\ue000', '\ue001', '\ue002', '\ue003'
 
 
 def _brace(s, i):
@@ -68,7 +70,6 @@ def demath(text):
         return re.sub(r'\\([a-zA-Z]+)', lambda mm: SYM.get(mm.group(0), mm.group(0)[1:]), t)
 
     def _script(s, ch, table, src):
-        keys = set(src)
         out, i = [], 0
         while i < len(s):
             if s[i] == ch:
@@ -77,10 +78,13 @@ def demath(text):
                 else:
                     a, j = s[i + 1:i + 2], i + 2
                 a = _resub(a)
-                if a and re.fullmatch(r'[A-Za-z0-9]{1,3}', a) and all(c in keys for c in a):
-                    out.append(a.translate(table))
+                if not a:
+                    i = j
+                    continue
+                if ch == '^':
+                    out.append(SUP_ON + a + SUP_OFF)
                 else:
-                    out.append(('^(' if ch == '^' else '(') + a + ')')
+                    out.append(SUB_ON + a + SUB_OFF)
                 i = j
             else:
                 out.append(s[i])

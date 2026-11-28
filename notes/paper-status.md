@@ -15,3 +15,16 @@
 6. `fig6_xoy_sections.png` → Figure 6 两张 xOy 剖面 → `notes/q25-maps.json`
 7. `fig4_wall_profile_gain.png` → Figure 7 墙剖面峰表 + Q2.1 增益曲线 → `notes/q25-scene.json`, `q21-gaincheck.json`
 8. `fig8_volume.png` → Figure 8 三维体切片 → `notes/q25-vol3d.json`
+
+## 字体修复（2026-11-28 11:52，审稿人指出 PDF 上下标为方块）
+- 根因：`demath.py` 把 `^`/`_` 翻成 U+2070–209F Unicode 上下标，Liberation Serif 无此码位 → matplotlib 回退
+  `LastResortHE-Regular` Type3，渲染成方块。
+- 修法：① 上下标改为**排版级**（小字号 0.70、基线 −0.16em / +0.38em），不再使用任何 Unicode 上下标码位；
+  ② `build_pdf.py` 增加**逐字符字体回退链** Liberation Serif → DejaVu Sans（`pick()`/`has_glyph()`）；
+  ③ `matplotlib.rcParams['pdf.fonttype'] = 42`，嵌 TrueType 子集，文本可复制可检索；
+  ④ `build_paper.py` 的 DOCX 侧用 Word 原生 `run.font.subscript/superscript`（93 下标 + 17 上标 run，
+  全篇 0 个 U+2070–209F 字符）。
+- 验收（`paper/verify.py` → `notes/paper-verify.json`，脚本给出、非肉眼）：
+  - PDF 内 `LastResort` 出现 **0** 次；`/Subtype /Type3` **0** 次；`/FontFile2` 5 个（TrueType 已嵌）。
+  - 全篇 104 个不同字符：103 个在 Liberation Serif charmap 内，1 个（`∈`）走 DejaVu Sans 回退，**缺字 0**。
+  - 页数：总 24 页，**正文 19 页**（p3–p21），仍在 25 页内。

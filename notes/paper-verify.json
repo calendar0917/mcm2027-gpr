@@ -1,0 +1,14 @@
+{
+ "lastresort": 0,
+ "type3": 0,
+ "fontfile2": 5,
+ "fontfile3": 0,
+ "pdf_bytes": 509675,
+ "distinct_chars": 104,
+ "nonascii_occurrences": 83,
+ "glyphs_in_libserif": 103,
+ "glyphs_via_dejavu_fallback": 1,
+ "fallback_chars": "\u2208",
+ "missing_glyphs": 0,
+ "missing_list": []
+}
