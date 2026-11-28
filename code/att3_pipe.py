@@ -1,5 +1,12 @@
-"""附件3 pipeline: calibrated profiles + per-shot phase alignment + migration
-on the corrected 8x16 staggered geometry (one Tx, 63 receivers)."""
+"""附件3 pipeline: calibrated profiles + per-shot phase alignment.
+
+DEPRECATED (2026-11-28): the narrowband single-carrier delay-and-sum in `depth_profile`
+and `migrate_row` below is RETRACTED.  It applies exp(+j*2*pi*FC*tau) with one carrier,
+which is invalid across this aperture (per-channel delay spread 1-1.6 ns >> 1/B), and it
+produces a scene-independent ridge at ~1.3 m that also appears in the empty field.  Use
+`envmig.py` (incoherent envelope back-projection, validated on 20 ranging groups:
+-11.15 +- 1.24 cm, bias = c/(2B) = 10.7 cm) instead.  Kept only for reproducibility.
+"""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
@@ -43,7 +50,7 @@ def load_shot_z(scene, t):
     return z * np.exp(-1j * shot_phase(z))
 
 
-def depth_profile(zs, ys, gate_y=0.35):
+def depth_profile(zs, ys, gate_y=0.35):  # DEPRECATED: see module docstring
     """Coherent sum over the 63 channels for a plane at depth y (per shot).
     zs: list of (64,NPS) per-shot profiles.  Returns |sum| over channels AND shots."""
     from ranging import plane_delays
@@ -64,7 +71,7 @@ def depth_profile(zs, ys, gate_y=0.35):
     return np.abs(out)
 
 
-def migrate_row(zs, j0, row, xs, ys, alpha=0.0, tau0=2e-9):
+def migrate_row(zs, j0, row, xs, ys, alpha=0.0, tau0=2e-9):  # DEPRECATED
     """Bistatic migration for one receiver row across all shots.
     xs: scene-x grid (includes the 5 cm stage translation through x_j)."""
     r = row - 1
