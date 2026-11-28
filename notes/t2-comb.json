@@ -1,0 +1,84 @@
+{
+ "teeth": {
+  "wall": {
+   "0.36": {
+    "val": 15.7,
+    "floor": 12.74,
+    "contrast": 2.96
+   },
+   "1.27": {
+    "val": 9.85,
+    "floor": 6.2,
+    "contrast": 3.65
+   },
+   "2.18": {
+    "val": 4.12,
+    "floor": 4.16,
+    "contrast": -0.04
+   }
+  },
+  "metal": {
+   "0.36": {
+    "val": 9.57,
+    "floor": 9.23,
+    "contrast": 0.34
+   },
+   "1.27": {
+    "val": 15.74,
+    "floor": 9.55,
+    "contrast": 6.19
+   },
+   "2.18": {
+    "val": 7.09,
+    "floor": 7.53,
+    "contrast": -0.44
+   }
+  },
+  "empty": {
+   "0.36": {
+    "val": 8.44,
+    "floor": 6.8,
+    "contrast": 1.64
+   },
+   "1.27": {
+    "val": 12.1,
+    "floor": 7.01,
+    "contrast": 5.1
+   },
+   "2.18": {
+    "val": 2.31,
+    "floor": 2.63,
+    "contrast": -0.32
+   }
+  }
+ },
+ "comb": {
+  "wall": {
+   "best_L": 1.2,
+   "best_z": 2.23,
+   "z_at_091": 0.51,
+   "tmp_at_0637": 1.98,
+   "z_at_0637": 1.98,
+   "mean_score": 1.268,
+   "std_score": 0.45
+  },
+  "metal": {
+   "best_L": 0.64,
+   "best_z": 2.28,
+   "z_at_091": 0.11,
+   "tmp_at_0637": 2.28,
+   "z_at_0637": 2.28,
+   "mean_score": 2.391,
+   "std_score": 0.903
+  },
+  "empty": {
+   "best_L": 0.98,
+   "best_z": 1.99,
+   "z_at_091": 0.86,
+   "tmp_at_0637": 0.37,
+   "z_at_0637": 0.37,
+   "mean_score": 1.824,
+   "std_score": 0.934
+  }
+ }
+}

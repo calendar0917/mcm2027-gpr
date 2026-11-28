@@ -1,0 +1,30 @@
+{
+ "near": {
+  "y_med": 0.7,
+  "y_std": 0.175,
+  "slope": -0.186,
+  "ang_deg": -10.55,
+  "amp_med": 0.64
+ },
+ "mid": {
+  "y_med": 1.06,
+  "y_std": 0.05,
+  "slope": 0.049,
+  "ang_deg": 2.78,
+  "amp_med": 0.867
+ },
+ "far": {
+  "y_med": 1.7,
+  "y_std": 0.09,
+  "slope": 0.134,
+  "ang_deg": 7.64,
+  "amp_med": 0.667
+ },
+ "far2": {
+  "y_med": 1.74,
+  "y_std": 0.018,
+  "slope": 0.018,
+  "ang_deg": 1.01,
+  "amp_med": 0.674
+ }
+}
