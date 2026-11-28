@@ -1,3 +1,10 @@
+> **CORRECTION (2026-11-28).** The earlier statement in this card that the data contain no
+> correlatable LFM came from a transposition bug in the reader (`reshape(8,-1)` instead of
+> `reshape(-1,8).T`). With the reader fixed the data behave exactly as the problem states:
+> LFM matched-filter peak 0.29–0.90 (median 0.70), period-to-period correlation 0.998.
+> See `notes/data-profile.md` for the verified numbers; anything below that contradicts it is
+> obsolete.
+
 # Data card — Problem A (SIMO GPR)
 
 Compiled from the problem PDF and a direct read of the attachments (881 `.dat`, 778 MB).

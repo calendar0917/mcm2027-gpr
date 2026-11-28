@@ -45,7 +45,8 @@ def read_dat(path):
         if start + nbytes > raw.size:
             break
         data = np.frombuffer(raw[start:start + nbytes], dtype=np.int16).astype(np.float64)
-        packets.append(data.reshape(NCH, -1))
+        # samples are time-major, 8 channels per time index -> (num, 8)
+        packets.append(data.reshape(-1, NCH).T)
         syncs.append(sync)
     return packets, np.array(syncs)
 

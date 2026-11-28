@@ -1,0 +1,34 @@
+{
+ "\u5899\u4f53\u6570\u636e/data1-42cm": {
+  "d_cm": 42,
+  "echo_rel_direct_db": 1.2929002992989997
+ },
+ "\u5899\u4f53\u6570\u636e/data14-48cm": {
+  "d_cm": 48,
+  "echo_rel_direct_db": 0.8879667724131339
+ },
+ "\u5899\u4f53\u6570\u636e/data12-65cm": {
+  "d_cm": 65,
+  "echo_rel_direct_db": -0.8399654148808493
+ },
+ "\u5899\u4f53\u6570\u636e/data6-121cm": {
+  "d_cm": 121,
+  "echo_rel_direct_db": -5.358830954245378
+ },
+ "\u91d1\u5c5e\u677f\u6570\u636e/data14-48cm": {
+  "d_cm": 48,
+  "echo_rel_direct_db": -9.297950107071701
+ },
+ "\u91d1\u5c5e\u677f\u6570\u636e/data11-62cm": {
+  "d_cm": 62,
+  "echo_rel_direct_db": -11.779759085844255
+ },
+ "\u91d1\u5c5e\u677f\u6570\u636e/data9-76cm": {
+  "d_cm": 76,
+  "echo_rel_direct_db": -11.935299558799038
+ },
+ "\u91d1\u5c5e\u677f\u6570\u636e/data6-99cm": {
+  "d_cm": 99,
+  "echo_rel_direct_db": -4.123693519405453
+ }
+}
