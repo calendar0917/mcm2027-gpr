@@ -1,0 +1,52 @@
+{
+ "zero_point_m": 0.114,
+ "grid_m": 0.005,
+ "precision_m": 0.05,
+ "rows": [
+  {
+   "feature": "near lobe (2-D differential)",
+   "section": "2.2 / 11.4",
+   "raw_m": 0.3,
+   "corr_m": 0.414,
+   "control_sig_db": 3.12,
+   "target_sig_db": 7.85,
+   "verdict": "wall-specific; A not uniquely located"
+  },
+  {
+   "feature": "near band (3-D volume)",
+   "section": "3.1 / 12.1",
+   "raw_m": 0.2,
+   "corr_m": null,
+   "control_sig_db": null,
+   "target_sig_db": 1.09,
+   "verdict": "same volume feature as row 1, not a second wall"
+  },
+  {
+   "feature": "1.23 m ridge",
+   "section": "2.2 / 11.4",
+   "raw_m": 1.27,
+   "corr_m": 1.384,
+   "control_sig_db": 8.13,
+   "target_sig_db": 3.61,
+   "verdict": "not detected: stronger in empty field (8.1 dB)"
+  },
+  {
+   "feature": "far band 1.26 (3-D)",
+   "section": "3.1 / 12.1",
+   "raw_m": 1.26,
+   "corr_m": 1.374,
+   "control_sig_db": null,
+   "target_sig_db": null,
+   "verdict": "SAME 1.23 m ridge measured by a different estimator; not independent evidence"
+  },
+  {
+   "feature": "far band 1.70 (3-D)",
+   "section": "3.1 / 12.1",
+   "raw_m": 1.7,
+   "corr_m": 1.814,
+   "control_sig_db": null,
+   "target_sig_db": null,
+   "verdict": "shoulder of the same background ridge; IQR 0.12 m; not a wall"
+  }
+ ]
+}

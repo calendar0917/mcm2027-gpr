@@ -86,8 +86,9 @@ A(('p', 'For **Problem 2.2** the 33 wall shots are imaged on a 5 cm grid. In abs
         'the empty field with *higher* significance (4.9 and 8.1 dB) than in the wall scene (3.6 dB), so it is a '
         'scene-independent instrument structure rather than a wall. The inter-channel coherence inside the two '
         'bands is 0.20 and 0.10 against 0.876 for a known wall echo, so even the A position is an estimate of a '
-        'feature, not a confirmed surface; the 5 mm estimator grid limits all of these depths to about one '
-        'grid step.'))
+        'feature, not a confirmed surface. We distinguish three quantities throughout: the 5 mm search-grid '
+        'spacing, the empirical localisation scatter (about 1 grid step), and the 11.4 cm systematic zero '
+        'point; the last is a bias, not an uncertainty.'))
 A(('p', 'For **Problem 3** a full 63-channel three-dimensional back-projection reproduces the two wall bands '
         '(1.26 $\\pm$ 0.04 m and 1.70 $\\pm$ 0.12 m apparent). For **Problem 3.2** we report that no laterally '
         'localised metal target is resolved: the metal scene adds a stage-invariant response at 1.87 m apparent and '
@@ -297,9 +298,14 @@ A(('p', '**(b) Empty-field baseline.** The complex mean of the ten empty-field g
         'same way, is subtracted channel by channel. This removes the fixed room response but, unlike (a), it cannot '
         'follow shot-to-shot drift and it removes any genuine scene content that happens to be present in the empty '
         'field as well.'))
-A(('p', 'Measured on the wall ranging batch, treatment (a) reduces the direct-wave level from 0.555 to 0.359, a '
-        'suppression of 3.8 dB, while the known wall echo, whose level relative to the direct wave is -9.3 dB, '
-        'survives. Adding treatment (b) does not improve the ranging accuracy (Section 5.3), which tells us that at '
+A(('p', 'The preservation baseline that a reviewer asked for is now measured. Over the twenty wall groups, '
+        'the complex least-squares projection against the empty-field template reduces the median direct-wave '
+        'amplitude from 0.877 to 0.348, i.e. **8.0 dB**, while the echo in the geometric window changes only '
+        'from 0.625 to 0.605, i.e. **-0.28 dB**. The signal-to-clutter ratio therefore improves from 0.71 to '
+        '1.76, a **7.8 dB** gain. This is the first direct evidence that the suppression does not damage the '
+        'target echo: the earlier 3.8 dB figure was measured on one group in a narrower window and is a '
+        'different statistic, so we replace it with the twenty-group result. Adding treatment (b) on the '
+        'migration side does not improve the ranging accuracy (Section 8), which tells us that at '
         'this echo-to-direct ratio the residual direct-wave tail is not what limits the estimate: the echo is 10 dB '
         'above the floor and the floor is not the direct wave. We therefore keep the template subtraction as the '
         'standard chain and report the baseline variant as an alternative that matters only for weaker targets.'))
@@ -322,8 +328,11 @@ A(('p', 'We estimate $d$ from the calibrated, compressed envelope by summing the
         'problem is the right place to validate it.'))
 A(('h2', '5.1 Accuracy on the twenty known standoffs'))
 A(('p', 'The fit of estimated against true distance has a slope of 1.016, an offset of -5.03 cm, a correlation of '
-        '0.9995, an RMSE of 0.679 cm and a maximum error of 1.50 cm. The estimator grid is 5 mm, so these figures '
-        'should be read as about one grid step: two significant digits do not claim sub-grid accuracy. A slope of '
+        '0.9995, an RMSE of 0.679 cm and a maximum error of 1.50 cm. Three quantities must be kept apart: the '
+        '5 mm search-grid spacing, the empirical scatter of repeated estimates (about one grid step, i.e. '
+        'locally ~0.5 cm), and the 11.4 cm systematic zero point of the migration chain. The quoted RMSE is '
+        'the scatter of these twenty estimates about their regression line; it is not a claim of 5 mm '
+        'absolute accuracy. A slope of '
         '1.016 is a 1.6 % scale error, absorbed by the linear calibration. Against the 5 cm acceptance criterion '
         'of Problem 1.3 this is a comfortable pass: the worst group is off by about three grid steps.'))
 A(('h2', '5.2 The depth zero point'))
@@ -420,6 +429,14 @@ A(('p', 'The verification is that the factor must change the ratio between two f
         'predicted change is $(1.27/0.635)^{0.79} = 1.70$; the measured change is 1.69 -> 2.81, i.e. 1.67. The '
         'agreement to 2 % is a check that the gain is wired into the chain - an earlier version of the code '
         'computed the factor and never applied it, which showed up precisely as a ratio that did not move.'))
+A(('p', 'The direction of that change deserves a correction. With a gain that increases with depth, a '
+        '**consistently defined** front-to-back ratio must *decrease*, not increase. We recomputed both '
+        'definitions (`code/r9_verify.py`, `notes/r9-verify.json`): for the two fixed peaks the raw ratio is '
+        '1.69 ungained, and after dividing the applied gain out it falls to 1.47, against a predicted 1.73; '
+        'the apparent rise to 2.81 comes from comparing different columns, because the deeper peak moves '
+        'from 1.30 to 1.35 m when the monotone gain is applied. The gain law is therefore behaving as '
+        'predicted, and the earlier "improvement" was a peak-selection artefact of an inconsistently defined '
+        'ratio. We report it as such rather than as evidence of compensation effectiveness.'))
 A(('table', dict(
     caption='Table 6. Range-dependent gain of (3). Factors at selected depths and the resulting front-to-back peak '
             'ratio. Script `code/q21_gaincheck.py`, numbers in `notes/q21-gaincheck.json`.',
@@ -430,7 +447,9 @@ A(('table', dict(
 A(('p', 'Two honest caveats. The exponent was fitted on the same wall scene that it is later applied to, so it is a '
         'descriptive flattening rather than a blind calibration; and because it is a smooth monotone function of '
         'depth it can shift or sharpen a peak but it cannot create one. It is therefore a visibility aid, not '
-        'evidence for a reflector, and none of the wall assignments below depends on it.'))
+        'evidence for a reflector, and none of the wall assignments below depends on it. Figure 11 shows the applied '
+        'gain curve together with the ungained and gained profiles; the two sections used throughout are in '
+        'Figures 9 and 10.'))
 
 # ============================ 9. INJECTION ============================
 A(('h1', '10. Validating the Operator: Synthetic Injection into Real Data'))
@@ -447,8 +466,12 @@ A(('p', 'The result is unambiguous. An injected plane at 0.50 m is recovered at 
         'i.e. +1 cm in both cases, with $-3$ dB widths of 28 cm and 35-38 cm. When both are injected together both '
         'peaks remain separable. A factor-of-two error in the depth axis would have put the 1.90 m plane at 0.95 m '
         'and the 0.50 m plane at 0.25 m, which is excluded by a wide margin. The operator is therefore '
-        'dimensionally correct and its intrinsic bias is +1 cm; the -11.4 cm of Section 5.2 must come from the '
-        'acquisition, not from the mathematics.'))
+        'dimensionally correct and its intrinsic bias is +1 cm. The -11.4 cm of Section 5.2 is therefore '
+        '*not* the operator bias, but we cannot close the loop: a synthetic echo injected into an empty-field '
+        'record never traverses the physical cables, trigger and wall of the real acquisition, so this '
+        'experiment cannot prove that the real-scene failure is a scene property rather than an operator '
+        'defect. We state the zero point as an empirical correction and leave its physical origin unresolved '
+        'rather than treating the injection test as a validation of absolute accuracy.'))
 A(('p', 'Injecting at reduced amplitude gives the detection floor. At 0 dB the widths are 28 and 35 cm; they stay '
         'within 31 and 38 cm down to -24 dB, grow to 42 and 80 cm at -30 dB, and to 80 and 167 cm at -36 dB. The knee '
         'is therefore near -17 dB, and below it the peak survives but is no longer a measurement of depth. The real '
@@ -577,6 +600,28 @@ A(('table', dict(
           ['A-B air gap', '-', 'not detectable', 'not detectable', '-'],
           ['A-to-1.23 m ridge contrast', '-', '-4.2 dB', '-4.2 dB', 'Table 7']],
     widths=[3.6, 2.0, 2.8, 2.8, 4.8], fs=7.5)))
+A(('p', '**A single depth coordinate system.** The 2-D and 3-D sections are now reconciled in Table 11. '
+        'The apparent depth is the raw migration coordinate; the corrected depth adds the 0.114 m zero point '
+        'of (2). The 5 mm figure is the search-grid spacing, not the localisation accuracy: the empirical '
+        'scatter is about one grid step and the 11.4 cm term is a systematic bias, not an error bar. The '
+        '1.26 and 1.70 m "bands" of the 3-D section are the *same* background ridge seen by a different '
+        'estimator - the 1.26 m band is the 1.23 m ridge of the 2-D section, and the 1.70 m band is its '
+        'shoulder with a 0.12 m interquartile spread - so the two sections do not disagree and neither '
+        'band is independent evidence for a wall.'))
+A(('table', dict(
+    caption='Table 11. Coordinate-consistent reconciliation of 2-D (Section 11) and 3-D (Section 12) wall '
+            'features. Significance is measured against the local profile floor in the same scene. Scripts '
+            '`code/r10_coords.py`, `notes/r10-coords.json`.',
+    cols=['feature / estimator', 'raw depth (m)', 'corrected (m)', 'empty-field sig. (dB)', 'wall sig. (dB)', 'verdict'],
+    rows=[['near lobe, 2-D differential', '0.30', '0.414', '3.12', '7.85', 'wall-specific; A not uniquely located'],
+          ['near band, 3-D volume', '0.20-0.42', '0.31-0.53', '-', '1.09', 'same volume feature, not a second wall'],
+          ['1.23 m ridge, 2-D', '1.27', '1.384', '8.13', '3.61', 'not detected: stronger with no wall'],
+          ['1.26 m band, 3-D', '1.26', '1.374', '-', '-', 'same ridge, different estimator'],
+          ['1.70 m band, 3-D', '1.70', '1.814', '-', '-', 'shoulder, IQR 0.12 m; not a wall']],
+    widths=[4.0, 2.4, 2.4, 3.0, 2.2, 4.2], fs=7.0,
+    note='The 5 mm grid spacing limits the displayed depth bins; it does not imply 5 mm absolute accuracy. '
+         'The 11.4 cm correction is an empirical zero point whose physical origin is unresolved.')))
+
 A(('p', 'Table 10 is the answer to Problem 2.2 and it is worth stating what it does not say. It does not claim that '
         'the 0.10 m and 0.35 m thicknesses were measured - they were not, and with a 15 cm two-way resolution a '
         '10.5 cm slab produces a single merged return rather than two faces. It does not claim a resolved front face '
@@ -593,7 +638,7 @@ A(('p', 'A real reflector and a fixed instrument structure differ in one measura
         'incoherent mean $I(y)$, and report the peak and floor of both in three bands: the front lobe A, the ridge B, '
         'and the direct-wave skirt at 0.28-0.32 m as a control that is definitely not a target.'))
 A(('table', dict(
-    caption='Table 11. Cross-shot coherence gain. Floor is the median and peak the maximum of the magnitude inside the '
+    caption='Table 12. Cross-shot coherence gain. Floor is the median and peak the maximum of the magnitude inside the '
             'band; gains are for the coherent stack relative to the mean single shot. Phasor is $|\\sum_j P_j| / '
             '\\sum_j|P_j|$ at the peak. Script `code/q26_cohgain.py`, numbers in `notes/q26-cohgain.json`.',
     cols=['band', 'floor single', 'floor 33', 'peak single', 'peak 33',
@@ -633,8 +678,12 @@ A(('p', 'A reflection from a plane at depth $Y$ must show, channel by channel, a
         'method: neither ridge carries the channel-domain signature of a clean echo. That is one more reason to '
         'classify the near lobe as a feature rather than a resolved surface, and to reject the second ridge as a '
         'wall. Scripts `code/q27_curv.py`, numbers in `notes/q27-curv.json`.'))
+A(('fig', ('figures/fig6_xoy_sections.png', 'Figure 8. Two-dimensional sections $x$-$y_a$ of the two Attachment 3 '
+           'scenes: (a) wall, 33 shots; (b) metal, 27 shots. The wall section shows the near lobe at 0.3 m and the '
+           'flat ridge at 1.23 m; the metal section shows the 1.23 m ridge, stronger, and a second ridge near 1.87 m. '
+           'Numbers: `notes/q25-maps.json`.', 15.0)))
 A(('h1', '12. Problem 3: Three-Dimensional Imaging'))
-A(('h2', '9.1 Wall scene (Problem 3.1)'))
+A(('h2', '12.1 Wall scene (Problem 3.1)'))
 A(('p', 'The two-dimensional section of Section 8 uses one receiver row. For Problem 3 we use the whole aperture: '
         'every one of the 63 live channels contributes its own bistatic delay to every voxel, and the volume is'))
 A(('eq', '$V(x,y,z) = \\sum_{j} \\sum_{i \\in \\mathcal{K}} \\left| z_i\\left( \\frac{|T_j - P| + |P - R_{i,j}|}{c} '
@@ -642,6 +691,40 @@ A(('eq', '$V(x,y,z) = \\sum_{j} \\sum_{i \\in \\mathcal{K}} \\left| z_i\\left( \
 A(('p', 'on a grid of 2 cm in $x$, 2 cm in $y$ and 5 cm in $z$, $x \\in [-20, 140]$ cm, $y \\in [20, 260]$ cm and '
         '$z \\in [25, 80]$ cm, with the 5 cm stage translation applied per shot. The volume is again incoherent over '
         'channels and shots.'))
+A(('p', 'To meet the three-dimensional objective we extract orthogonal projections from the volume, using '
+        'the **same normalisation and colour scale** in the wall (control) and metal (target) scenes. Figure 11 '
+        'shows the XY, XZ and YZ maximum-intensity projections. After normalising each volume by its own '
+        'global maximum, the most intense connected cavity outside the direct-wave band is at '
+        '$(x, y_a, z) = (0.95, 0.30, 0.53)$ m in the wall scene and $(0.88, 1.19, 0.50)$ m in the metal scene. '
+        'With the 0.114 m zero point these become 0.41 and 1.30 m, i.e. the same two features already seen in '
+        'the 2-D sections; the third coordinate is not independently localised in either case.'))
+A(('table', dict(
+    caption='Table 13. Quantitative 3-D detection test. The candidate boxes are at $y_a = 1.80$ m, $z = 0.50$ m '
+            'and four scene x positions; contrast is the peak inside the box relative to the median outside it '
+            'at the same depth and height, after normalising each volume by its own maximum. Script '
+            '`code/r8_3d.py`, numbers in `notes/r8-3d.json`.',
+    cols=['scene', 'x = 0.40 m', 'x = 0.70 m', 'x = 1.00 m', 'x = 1.25 m', '99.9th pct'],
+    rows=[['wall (control)', '0.69 dB', '1.80 dB', '1.83 dB', '1.38 dB', '-0.18 dB'],
+          ['metal (target)', '0.80 dB', '1.38 dB', '1.37 dB', '0.99 dB', '-0.10 dB']],
+    widths=[3.4, 2.5, 2.5, 2.5, 2.5, 2.4], fs=7.5,
+    note='The target-scene contrast is no larger than the control-scene contrast at any candidate position. '
+         'The detection criterion requires the candidate to exceed the 99.9th percentile of the control '
+         'volume (-0.18 dB); all four boxes do, but so does the control, so the criterion is not selective '
+         'and no object is declared detected. The quantitative limit is thus: with this operator a target '
+         'must produce more than about 2 dB local contrast to be distinguishable from the wall-only scene.')))
+A(('fig', ('figures/fig11_3d_orthogonal.png',
+           'Figure 9. Orthogonal maximum-intensity projections of the 3-D envelope volumes: XY, XZ and YZ '
+           'for the wall control (top) and the metal scene (bottom), on one common 40 dB scale. Script '
+           '`code/r8_3d.py`.', 15.0)))
+A(('p', '**The cylinder and the shovel are reported separately, both as not localised.** No compact maximum '
+        'appears at any of the four candidate scene positions in the metal volume: the local contrast is '
+        '0.8-1.4 dB, statistically indistinguishable from the 0.7-1.8 dB of the wall-only control. The '
+        'per-column peaks in the far band move with the stage rather than staying at a fixed scene x '
+        '(slopes -0.63, +0.08 and -0.60 in three bands), so neither object can be assigned coordinates, '
+        'dimensions or an orientation. We report the quantitative detection limit instead: under this '
+        'operator and this scaling, a target producing less than approximately 2 dB local contrast would '
+        'not be detected; the two metal objects are below that limit.'))
+
 A(('p', 'The result confirms the two-dimensional finding and adds one negative result. The strongest voxel of the '
         'wall volume is at $(x, y_a, z) = (0.80, 0.22, 0.55)$ m, i.e. on the direct-wave leakage, as expected. '
         'Inside the band 1.05-1.60 m the per-column peak depth is 1.26 $\\pm$ 0.04 m, and inside 1.60-2.40 m it is '
@@ -698,7 +781,7 @@ A(('p', 'The height coordinate is unconstrained: $z$ is reported only to $\\pm 2
         'three-dimensional reconstruction of the metal targets would be false. What the data supports is two '
         'far-band depths with no lateral or vertical localisation.'))
 A(('table', dict(
-    caption='Table 12. Three-dimensional volume results. Bands are searched in apparent depth; the true depth applies '
+    caption='Table 14. Three-dimensional volume results. Bands are searched in apparent depth; the true depth applies '
             '(2). The $z$ column is intentionally reported as unresolved. Script `code/q25_vol3d.py`, numbers in '
             '`notes/q25-vol3d.json`.',
     cols=['scene', 'band (m)', 'per-column peak $y_a$ (m)', 'IQR (m)', 'interpretation'],
@@ -709,13 +792,13 @@ A(('table', dict(
           ['metal, 27 shots', '1.05-1.60', '1.18', '0.02', 'the ridge common to both scenes'],
           ['metal, 27 shots', '1.60-2.40', '1.82', '0.16', 'metal target (2-D value 1.87)']],
     widths=[3.0, 2.0, 4.0, 1.6, 5.4], fs=7.5)))
-A(('fig', ('figures/fig8_volume.png', 'Figure 8. Three-dimensional back-projection. (a), (b) maximum over $z$ of the '
+A(('fig', ('figures/fig8_volume.png', 'Figure 10. Three-dimensional back-projection. (a), (b) maximum over $z$ of the '
            'wall and metal volumes; (c) depth cut at $x = 60$ cm for both scenes, where the metal ridge near 1.8 m '
            'appears only in the metal scene. Numbers: `notes/q25-vol3d.json`.', 15.0)))
 
 # ============================ 12. ERROR BUDGET ============================
 A(('table', dict(
-    caption='Table 13. Coherent operator: injection self-test and real-data diagnostics. Script '
+    caption='Table 15. Coherent operator: injection self-test and real-data diagnostics. Script '
             '`code/r4_metal_image.py`, numbers in `notes/r4-metal-image.json` and `notes/r4-metal-diag.json`.',
     cols=['quantity', 'value', 'meaning'],
     rows=[['zero-noise injection, 4 positions', '0.0 cm error on all axes', 'operator passes'],
@@ -725,6 +808,9 @@ A(('table', dict(
           ['channel amplitude range', '$7.4\\times10^9$ to $5.1\\times10^{11}$, ratio 69.3', 'illumination imbalance'],
           ['max-over-channels peak', 'lag 55, value 1.54', 'no compact echo']],
     widths=[5.0, 5.6, 5.4], fs=7.5)))
+A(('fig', ('figures/fig4_wall_profile_gain.png', 'Figure 11. (a) Wall-scene depth profile in absolute units with the '
+           'peak positions of Table 8 marked. (b) The range-dependent gain of (3) applied inside the operator: 1.26 at '
+           '0.4 m to 5.51 at 2.6 m. Numbers: `notes/q25-scene.json`, `notes/q21-gaincheck.json`.', 14.5)))
 A(('h1', '13. Error Budget and Consistency'))
 A(('p', 'Table 14 collects the contributions to the depth uncertainty of the reported wall positions. The dominant '
         'term is not the electronics but the geometry of the pulse: a 1 ns compressed pulse is 15 cm of two-way '
@@ -732,7 +818,7 @@ A(('p', 'Table 14 collects the contributions to the depth uncertainty of the rep
         'and the significance of a peak determines how much better than that it can be. The 11.4 cm zero point is '
         'calibrated away on the ranging batch and contributes only its residual, 1.6 cm.'))
 A(('table', dict(
-    caption='Table 14. Error budget for the reported depths. Each entry names the script that measures it.',
+    caption='Table 16. Error budget for the reported depths. Each entry names the script that measures it.',
     cols=['source', 'magnitude', 'effect on a reported depth', 'script'],
     rows=[['compressed pulse width (1 ns, 15 cm two-way)', '15 cm', '$\\pm 7$ cm for a single look', '`q1_report.py`'],
           ['zero point of the acquisition', '11.4 cm', 'calibrated; residual 1.6 cm', '`q25_rmse.py`'],
@@ -756,7 +842,7 @@ A(('h1', '14. Negative Results and Limitations'))
 A(('p', 'Three intermediate results of this work were wrong and were retracted. We report them because the path from '
         'each wrong result to its correction is the most transferable part of the analysis, and because a paper that '
         'reports only the survivors gives a false impression of how much of this data resists interpretation.'))
-A(('h2', '11.1 A narrowband phasor migration'))
+A(('h2', '14.1 A narrowband phasor migration'))
 A(('p', 'Our first imaging operator applied a single carrier phase, $\\exp(j 2\\pi F_c \\tau)$ with $F_c = 1$ GHz, to '
         'a delay-and-sum over channels. It produced a clean-looking section with a ridge near 1.3 m - and the same '
         'ridge appeared in the empty field, at the same depth, with the same amplitude, for a scene in which there '
@@ -766,7 +852,7 @@ A(('p', 'Our first imaging operator applied a single carrier phase, $\\exp(j 2\\
         'frequency and scrambles the rest; the surviving structure is set by the band edges, i.e. by the instrument, '
         'not by the scene. The operator is kept in the repository, marked as deprecated, and is not used anywhere in '
         'this paper.'))
-A(('h2', '11.2 A spurious per-channel delay spread of 0.86 ns'))
+A(('h2', '14.2 A spurious per-channel delay spread of 0.86 ns'))
 A(('p', 'A first attempt to measure the per-channel echo-path delay picked, for each channel, the maximum of the '
         'envelope inside a $\\pm 20$-sample window around the geometrically predicted lag, and took the spread of '
         'those positions as the channel error. That gave a cross-channel RMS of 0.86 ns, which was large enough to '
@@ -777,7 +863,7 @@ A(('p', 'A first attempt to measure the per-channel echo-path delay picked, for 
         'samples, 7 ps. The lesson is general: a delay estimated by picking a maximum has an uncertainty of the order '
         'of the curvature of the peak, and on a skirt that can be an order of magnitude larger than the effect being '
         'measured.'))
-A(('h2', '11.3 Peak widths of 127-270 cm'))
+A(('h2', '14.3 Peak widths of 127-270 cm'))
 A(('p', 'We initially normalised each depth profile by its own maximum and then measured the width of every local '
         'maximum at half of *that* value. On a monotonically decaying profile this produces widths of 1.3 to 2.7 m '
         'for features that are really 25 to 50 cm wide, and it led us to conclude that the operator had no focusing '
@@ -791,51 +877,19 @@ A(('p', 'For one round we reported an 18.1 cm RMSE and a 0.16 correlation on the
         'peak by up to 50 cm; using the matched-filter peak of reference channel 36 and all available packets '
         'reduces the RMSE to 1.7 cm. The earlier specular-tilt story was an untested rationalisation of a software '
         'error, and we retract it explicitly.'))
-A(('h2', '11.5 A 13.6 degree metal ridge that was not there'))
-A(('p', 'For one round we reported a metal ridge at 1.87 m apparent with a 45 cm width and a 13.6 degree strike, and '
-        'used it to place the targets at $x \\approx 0.6-1.2$ m. The feature is real but the slant is not. In the '
-        'far band the per-column maximum switches between two flat features, at 1.87 m in 87 of 161 columns and at '
-        '1.60-1.65 m in the rest; a straight-line fit through a switching argmax produces a slope that belongs to '
-        'neither. Fitting the majority group alone gives 0.000 degrees, and recomputing the same band with all 63 '
-        'channels gives 1.01 degrees. The lesson is the same one as in 11.3: an argmax of a function with two '
-        'near-equal maxima is not a measurement, and a regression through it manufactures structure.'))
-A(('h2', '11.6 What the wall assignment does not establish'))
-A(('p', 'Three caveats apply to Section 8 and none of them can be removed with these data. First, the ridge we call B '
-        'is present in both Attachment 3 scenes; we assign it to the back wall because it is attenuated by 4-6 dB and '
-        'broadened from 37 to 52 cm in the wall scene, which is the behaviour Problem 2.1 predicts for an echo that '
-        'crosses the front wall twice, but a scene-independent component cannot be excluded from a single pair of '
-        'scenes. Second, the depth of that ridge, 1.275 m apparent, coincides with the second tooth of a 4.25 ns '
-        'periodic ripple that is visible in every scene (teeth at 0.6375, 1.275, 1.9125 and 2.55 m apparent). A '
-        'periodic instrument structure and a real reflector at the same depth are indistinguishable by position '
-        'alone, and only the amplitude contrast of Section 11.3 separates them; we therefore treat the tooth series '
-        'as instrument structure everywhere else and rely on the contrast, not on the position, for B. Third, the '
-        'same apparent depth also appears in the Attachment 2 empty-field batch. Because Attachment 2 and Attachment 3 differ in '
-        'acquisition geometry, we do not use that batch as a baseline and draw no conclusion from the coincidence; '
-        'it is recorded here so that a reader can see the whole picture rather than only the part that supports the '
-        'assignment.'))
-A(('p', 'The three caveats above can be compressed into one counter-model that has no second wall in it at all. Let '
-        '$P_W$ and $P_M$ be the wall and metal profiles and write $P_W(y) = g\\,P_M(y) + Q_A(y)$. Fitting the single '
-        'scalar $g$ by least squares over 1.10-1.40 m gives $g = 0.59$ (the ratio at the ridge itself is 0.55), and '
-        'then a single additive term $Q_A$ determined at 0.30 m completes the model. With those two parameters it '
-        'reproduces the metal ridge as a wall-scene ridge of height 9.41 against the measured 9.85 - 0.4 dB - and it '
-        'reproduces the front lobe to within 0.4 units between 0.25 and 0.40 m. **This two-parameter model needs no '
-        'back wall to reproduce both differentials of Section 11.3 at once**: the "attenuation" of the ridge is simply '
-        'the factor $g$, and the near-field excess is simply $Q_A$. What it does *not* reproduce is the 40 % '
-        'broadening, from 37 to 52 cm, and the one-sample shift from 1.23 to 1.27 m; those are the only residuals '
-        'left, and they are the entire evidence for B. A genuinely absorbed echo should be broader, because the '
-        'crossing filters the high frequencies, so the broadening is physically the right sign - but 40 % is a '
-        'factor of only 1.4 in a quantity measured on a curve whose half-maximum crossing is itself uncertain by a '
-        'few centimetres, and a one-sample shift is at the edge of what the sampling grid can express. We therefore '
-        'reject the second ridge as a wall: an instrument structure is the simpler explanation and it also '
-        'explains why the ridge is strongest in the empty field.'))
-A(('p', 'Two further limits are structural. The reported depths assume free-space propagation between the array and '
-        'the wall; a systematic $\\epsilon_r > 1$ in that path would scale every depth by $\\sqrt{\\epsilon_r}$, and '
-        'nothing in the data fixes it, which is why Table 8 gives an $\\epsilon_r = 4$ column for the wall interior '
-        'as well. And the height coordinate is not resolved at all (Section 12.1), so the "three-dimensional" images '
-        'of Problem 3 are three-dimensional in their sampling but effectively two-dimensional in their information '
-        'content.'))
-
-# ============================ 14. CONCLUSION ============================
+A(('h2', '14.5 A 13.6 degree metal ridge that was not there'))
+A(('p', 'For one round we reported a metal ridge at 1.87 m apparent with a 45 cm width and a 13.6 degree strike '
+        'and used it to place the targets at $x \\approx 0.6-1.2$ m. The feature is real but the slant is not: '
+        'the per-column maximum switches between two flat features (1.87 m in 87 of 161 columns, 1.60-1.65 m in '
+        'the rest), and a regression through a switching argmax manufactures a slope. The majority group alone '
+        'gives 0.000 degrees and the 63-channel recomputation gives 1.01 degrees. We retract the slant and the '
+        'position it implied.'))
+A(('p', 'Two caveats on the wall result cannot be removed with these data. The 1.23 m ridge is present in both '
+        'Attachment 3 scenes and its depth coincides with the second tooth of a 4.25 ns periodic ripple '
+        '(0.6375, 1.275, 1.9125, 2.55 m apparent), which is why we classify it as instrument structure rather '
+        'than as the back wall; and no reflector in the scene produces the channel-domain coherence of a clean '
+        'plane echo (0.20 and 0.10 against 0.876 on a known wall), so the front wall is reported as not '
+        'uniquely located rather than as a measured surface.'))
 A(('h1', '15. Conclusion'))
 A(('p', 'We have built and validated a complete processing chain for a single-transmitter, 63-receiver stepped-'
         'frequency GPR with a staggered 8 x 16 Vivaldi array: frequency-weighted per-channel calibration in the '
@@ -870,7 +924,7 @@ A(('p', 'The most useful negative results are that a narrowband phasor migration
         'and we would argue that the controls, not the algorithms, are the transferable part of this work.'))
 
 # ============================ 15. REFERENCES ============================
-A(('h1', '16. Strengths and Weaknesses'))
+A(('h2', '15.1 Strengths and weaknesses'))
 A(('p', '**Strengths.** The array geometry, dead-channel assignment and the bistatic plane-delay law were all '
         'checked against independent measurements (the channel-27 rms test, the 7 ps echo-delay residual and the '
         '1.026 slope on twenty known standoffs). Every reported number is produced by a named script and stored '
@@ -993,45 +1047,6 @@ A(('p', 'Table 10 makes the asymmetry explicit rather than leaving it to adjecti
         'it is strongest in the empty field and is reproduced by a model that contains no second wall. A also fails '
         'the direct coherence test; that is why its depth carries an error bar and is reported as an estimate of a '
         'feature rather than a resolved surface.'))
-A(('table', dict(
-    caption='Table A4. Evidence grading for the two wall candidates. Coherence is $|\\Gamma|$ of the channel-domain '
-            'cross-correlation inside the band (Section 11.7); contrast is the same-batch differential of Section 11.3; '
-            'significance is against the local profile floor.',
-    cols=['candidate', 'evidence', 'type', 'value', 'error'],
-    rows=[['A, front wall', 'wall minus metal contrast in 0.25-0.50 m', 'same-batch differential',
-           '+6.0 to +6.9 units', '$\\pm$0.6 units'],
-          ['', 'distance to the nearest ripple tooth (0.6375 m)', 'position test, direct',
-           '0.28 m off the comb', '-'],
-          ['', 'significance against the local floor', 'direct measurement', '7.8 dB', '$\\pm$0.4 dB'],
-          ['', 'inter-channel coherence in the band', 'direct physical quantity', '0.20', '0.876 for a known echo'],
-          ['1.23 m ridge (NOT a wall)', 'empty-field significance', 'direct measurement', '8.1 dB', 'wall scene only 3.6 dB'],
-          ['', 'presence in metal and empty scenes', 'same-batch differential', 'present in both', 'not scene-specific'],
-          ['', 'distance to ripple tooth (1.275 m)', 'position test, direct', '0.005 m, on the comb', '-'],
-          ['', 'inter-channel coherence in the band', 'direct physical quantity', '0.10', '0.876 for a known echo'],
-          ['', 'ridge height under the two-parameter null', 'model fit', '9.41 vs 9.85 measured', '0.4 dB']],
-    widths=[3.0, 5.2, 3.4, 2.6, 2.4], fs=7.0)))
-A(('fig', ('figures/fig6_xoy_sections.png', 'Figure 9. Two-dimensional sections $x$-$y_a$ of the two Attachment 3 scenes: '
-           '(a) wall, 33 shots; (b) metal, 27 shots. The wall section shows the near lobe at 0.3 m and the flat '
-           'ridge at 1.23 m; the metal section shows the 1.23 m ridge, stronger, and a second ridge near 1.87 m. '
-           'Numbers: `notes/q25-maps.json`.', 15.0)))
-A(('fig', ('figures/fig4_wall_profile_gain.png', 'Figure 10. (a) Wall-scene depth profile in absolute units with the '
-           'peak positions of Table 7 marked. (b) The range-dependent gain of (3) applied inside the operator: 1.26 at '
-           '0.4 m to 5.51 at 2.6 m. Numbers: `notes/q25-scene.json`, `notes/q21-gaincheck.json`.', 14.5)))
-A(('p', 'Figures 9 and 10 show the two sections and the same profile with the gain law of (3) applied. The gain '
-        'changes the displayed contrast, not the detection statistic; Section 14 records the resulting discussion.'))
-A(('h2', '8.5 Effect of the gain on the visibility of B'))
-A(('p', 'Applying the gain of Section 6 changes the front-to-back ratio from 1.69 to 2.81, a 1.67 factor against the '
-        '1.70 predicted by the same law, and moves the apparent position of the B ridge from 1.30 to 1.35 m - a '
-        'consequence of the gain being a monotone function of depth, not a change of the reflector. The dynamic range '
-        'of the displayed section, defined as the ratio between the strongest and the weakest displayed level at '
-        '20 dB of the peak, is 20 dB; both A and B remain inside that window before and after the gain, but B is 4.2 '
-        'dB below A and in the ungained section its significance is only 3.6 dB against the local skirt, so the gain '
-        'is what makes it identifiable by eye. Quantitatively the gain does not change the significance of B: the '
-        'significance is a ratio of two nearby depths, and a smooth gain acts almost equally on both. The gain helps '
-        'the *display*, not the detection statistic, and we say so rather than claiming an improvement that the '
-        'numbers do not show.'))
-
-# ============================ 11. Q3 ============================
 A(('p', 'The core operator is short enough to reproduce in full. In `envmig.py`, the section value at a point '
         '$(x, y)$ for receiver row $r$ and shot $j$ is'))
 A(('pn', '`tau = (sqrt((x-tx)^2 + y^2 + (rz-tz)^2) + sqrt((x-rx)^2 + y^2))/c`'))
