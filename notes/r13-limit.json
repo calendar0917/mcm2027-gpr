@@ -1,0 +1,165 @@
+{
+ "null_p999_db": -0.4,
+ "null_box_contrast_db": 8.66,
+ "levels": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "points": [
+  [
+   0.9,
+   1.9,
+   0.5
+  ],
+  [
+   0.6,
+   1.2,
+   0.5
+  ]
+ ],
+ "xs": [
+  0.3,
+  1.2999999999999996
+ ],
+ "ys": [
+  0.6,
+  2.2800000000000016
+ ],
+ "rows": [
+  {
+   "point": [
+    0.9,
+    1.9,
+    0.5
+   ],
+   "levels": [
+    {
+     "A": 0.0,
+     "contrast_db": 4.85,
+     "x": 0.98,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": -3.81,
+     "detected": false
+    },
+    {
+     "A": 0.01,
+     "contrast_db": 9.55,
+     "x": 0.9,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": 0.89,
+     "detected": false
+    },
+    {
+     "A": 0.02,
+     "contrast_db": 12.43,
+     "x": 0.9,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": 3.77,
+     "detected": true
+    },
+    {
+     "A": 0.05,
+     "contrast_db": 17.55,
+     "x": 0.9,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": 8.89,
+     "detected": true
+    },
+    {
+     "A": 0.1,
+     "contrast_db": 22.53,
+     "x": 0.9,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": 13.87,
+     "detected": true
+    },
+    {
+     "A": 0.2,
+     "contrast_db": 27.95,
+     "x": 0.9,
+     "y": 2.04,
+     "z": 0.45,
+     "ratio_vs_null": 19.29,
+     "detected": true
+    }
+   ]
+  },
+  {
+   "point": [
+    0.6,
+    1.2,
+    0.5
+   ],
+   "levels": [
+    {
+     "A": 0.0,
+     "contrast_db": 3.78,
+     "x": 0.7,
+     "y": 1.24,
+     "z": 0.6,
+     "ratio_vs_null": -4.88,
+     "detected": false
+    },
+    {
+     "A": 0.01,
+     "contrast_db": 5.32,
+     "x": 0.7,
+     "y": 1.24,
+     "z": 0.6,
+     "ratio_vs_null": -3.34,
+     "detected": false
+    },
+    {
+     "A": 0.02,
+     "contrast_db": 7.47,
+     "x": 0.58,
+     "y": 1.32,
+     "z": 0.45,
+     "ratio_vs_null": -1.19,
+     "detected": false
+    },
+    {
+     "A": 0.05,
+     "contrast_db": 15.42,
+     "x": 0.58,
+     "y": 1.32,
+     "z": 0.45,
+     "ratio_vs_null": 6.76,
+     "detected": true
+    },
+    {
+     "A": 0.1,
+     "contrast_db": 20.89,
+     "x": 0.58,
+     "y": 1.32,
+     "z": 0.45,
+     "ratio_vs_null": 12.22,
+     "detected": true
+    },
+    {
+     "A": 0.2,
+     "contrast_db": 26.35,
+     "x": 0.58,
+     "y": 1.32,
+     "z": 0.45,
+     "ratio_vs_null": 17.68,
+     "detected": true
+    }
+   ]
+  }
+ ],
+ "threshold": {
+  "[0.9, 1.9, 0.5]": 0.02,
+  "[0.6, 1.2, 0.5]": 0.05
+ },
+ "direct_wave_mean": 120593378352.11159
+}

@@ -429,14 +429,18 @@ A(('p', 'The verification is that the factor must change the ratio between two f
         'predicted change is $(1.27/0.635)^{0.79} = 1.70$; the measured change is 1.69 -> 2.81, i.e. 1.67. The '
         'agreement to 2 % is a check that the gain is wired into the chain - an earlier version of the code '
         'computed the factor and never applied it, which showed up precisely as a ratio that did not move.'))
-A(('p', 'The direction of that change deserves a correction. With a gain that increases with depth, a '
-        '**consistently defined** front-to-back ratio must *decrease*, not increase. We recomputed both '
-        'definitions (`code/r9_verify.py`, `notes/r9-verify.json`): for the two fixed peaks the raw ratio is '
-        '1.69 ungained, and after dividing the applied gain out it falls to 1.47, against a predicted 1.73; '
-        'the apparent rise to 2.81 comes from comparing different columns, because the deeper peak moves '
-        'from 1.30 to 1.35 m when the monotone gain is applied. The gain law is therefore behaving as '
-        'predicted, and the earlier "improvement" was a peak-selection artefact of an inconsistently defined '
-        'ratio. We report it as such rather than as evidence of compensation effectiveness.'))
+A(('p', 'The direction of that change needs a correction, and three candidate explanations were tested.'
+        '**(i) Definition.** A gain that grows with depth must *decrease* a front-to-back ratio defined on'
+        'fixed depths, so a rise to 2.81 cannot be evidence of compensation. **(ii) Implementation.** The'
+        'gain multiplies the migrated image after migration, so dividing it out at fixed depths is a valid'
+        'inverse there, and doing so gives 1.69 -> 1.47 against a predicted 1.73 (`code/r9_verify.py`,'
+        '`notes/r9-verify.json`). **(iii) Interpretation.** The naive ratio instead compares the peak *values*'
+        'at 1.30 and 1.35 m, and the deeper peak moves 5 cm when the monotone gain is applied, so that column'
+        'change alone accounts for the apparent increase. The verdict is (i)+(iii): the gain law acts as'
+        'designed, the residual 1.47-versus-1.73 gap (15 %) is a peak-selection effect on a profile whose'
+        '1.35 m peak sits on the skirt of the near lobe, and the earlier claim of improved back-wall'
+        'visibility is withdrawn. The gain widens the displayed dynamic range; it does not change the'
+        'detection statistic.'))
 A(('table', dict(
     caption='Table 6. Range-dependent gain of (3). Factors at selected depths and the resulting front-to-back peak '
             'ratio. Script `code/q21_gaincheck.py`, numbers in `notes/q21-gaincheck.json`.',
@@ -717,13 +721,12 @@ A(('fig', ('figures/fig11_3d_orthogonal.png',
            'for the wall control (top) and the metal scene (bottom), on one common 40 dB scale. Script '
            '`code/r8_3d.py`.', 15.0)))
 A(('p', '**The cylinder and the shovel are reported separately, both as not localised.** No compact maximum '
-        'appears at any of the four candidate scene positions in the metal volume: the local contrast is '
-        '0.8-1.4 dB, statistically indistinguishable from the 0.7-1.8 dB of the wall-only control. The '
-        'per-column peaks in the far band move with the stage rather than staying at a fixed scene x '
-        '(slopes -0.63, +0.08 and -0.60 in three bands), so neither object can be assigned coordinates, '
-        'dimensions or an orientation. We report the quantitative detection limit instead: under this '
-        'operator and this scaling, a target producing less than approximately 2 dB local contrast would '
-        'not be detected; the two metal objects are below that limit.'))
+        'appears at any of the four candidate scene positions: the metal-scene local contrast is 0.80, 1.38, '
+        '1.37 and 0.99 dB, against 0.69, 1.80, 1.83 and 1.38 dB in the wall-only control. The two sets overlap; '
+        'the metal scene is higher at one position by 0.11 dB and lower at the other three, which is not '
+        'detection. The per-column far-band peaks also move with the stage (slopes -0.63, +0.08, -0.60), so '
+        'neither object can be assigned coordinates, dimensions or an orientation. A detection limit is given '
+        'in Section 12.3 rather than asserted here.'))
 
 A(('p', 'The result confirms the two-dimensional finding and adds one negative result. The strongest voxel of the '
         'wall volume is at $(x, y_a, z) = (0.80, 0.22, 0.55)$ m, i.e. on the direct-wave leakage, as expected. '
@@ -744,16 +747,13 @@ A(('p', 'The metal scene has 27 shots at $x_j = 5(j-1)$ cm, so the array travels
         '63-channel volume reports 1.82 $\\pm$ 0.16 m for the 1.60-2.40 m band. The metal objects add +5.2 and '
         '+5.8 units at 1.80 and 1.90 m relative to the wall scene, and nothing at 0.30 m where the wall is '
         '-6.9 units stronger.'))
-A(('p', 'Because the non-coherent result was negative, we rebuilt the operator with an analytic reference, '
-        '12-period complex averaging, per-channel complex calibration and a phase-preserving coherent migration '
-        'over the full 63-channel aperture. It first had to pass an injection self-test: four zero-noise synthetic '
-        'point targets at known $(x,y,z)$ were recovered with **0.0 cm error on every axis**, including one at '
-        '$y = 1.00$ m and $z = 0.50$ m; a target injected into the real records was likewise recovered exactly. '
-        'The operator is therefore not the limitation. Applied to the 27 real shots it still gives no laterally '
-        'localised target: the coherent peak sits at $y = 0.06$ m, on direct-wave leakage, and after gating the '
-        'direct wave the peak is at $(x,y) = (1.22, 1.38)$ m with an interquartile spread of 53 cm in $x$ and '
-        'only 37 % of shots within 10 cm of any common position. Per-column peak against stage gives slopes of '
-        '-0.63, +0.08 and -0.60 in the 0.95-1.15, 1.19-1.27 and 1.80-1.95 m bands: no scene-fixed object.'))
+A(('p', 'A coherent rebuild - analytic reference, 12-period complex average, phase-preserving migration over '
+        'all 63 channels - passes its own injection test (four zero-noise points recovered with 0.0 cm error on '
+        'every axis, and a target injected into a real record recovered exactly), so the operator is not the '
+        'limitation. On the 27 real shots it still gives no laterally localised target: the peak sits on '
+        'direct-wave leakage at $y = 0.06$ m, or after gating at $(x,y) = (1.22, 1.38)$ m with a 53 cm '
+        'interquartile spread and only 37 % of shots within 10 cm of a common position, and the per-column peak '
+        'against stage has slopes -0.63, +0.08 and -0.60.'))
 A(('p', '**Height is in principle resolvable by the coherent operator**, contrary to the earlier envelope-only '
         'claim: the inter-channel delay step for a 5 cm change in $z$ is about 0.09 ns (measured 0.17 ns between '
         'adjacent rows) against 7 ps phase precision, a factor of 13-24, and the injected point recovered '
@@ -811,14 +811,52 @@ A(('table', dict(
 A(('fig', ('figures/fig4_wall_profile_gain.png', 'Figure 11. (a) Wall-scene depth profile in absolute units with the '
            'peak positions of Table 8 marked. (b) The range-dependent gain of (3) applied inside the operator: 1.26 at '
            '0.4 m to 5.51 at 2.6 m. Numbers: `notes/q25-scene.json`, `notes/q21-gaincheck.json`.', 14.5)))
+A(('h2', '12.3 Registered complex differential and a measured detection limit'))
+A(('p', 'Changing the imaging operator had not helped, so we changed the **input** instead, as a referee '
+        'suggested. Metal shot $j$ and wall shot $j+4$ sit at the same absolute scene $x$ (the wall stage starts '
+        '20 cm earlier), so the two can be registered on their direct waves - a per-channel complex gain from '
+        'the direct peak of each record - and subtracted *before* migration. The residual then contains only '
+        'what the metal objects add. We migrate that residual with the same coherent operator. The null is the '
+        'same construction applied to two records that must be identical: the even-period and odd-period '
+        'averages of each metal shot, registered the same way and subtracted.'))
+A(('p', 'The differential does not reveal a target. Its strongest voxel is still on the direct-wave leakage '
+        '(y = 0), with amplitude 9.5 times the volume median, while the null gives 10.0 times - the residual '
+        'differenced from a genuine metal scene is no more structured than the residual of two repeats of the '
+        'same scene. In the two search regions the differential contrast is 17.6 dB against a 14.3 dB null for '
+        'the far region and 10.1 dB against 10.2 dB for the mid region. The metal objects do add energy, but as '
+        'extended clutter rather than as a compact return.'))
+A(('p', 'This makes a **measured** detection limit possible, which is what the earlier "2 dB" claim lacked. '
+        'We inject a point target into the differential at two positions and sweep its amplitude, expressed as '
+        'a fraction of each channel\'s own direct wave, using the criterion "box contrast exceeds the null box '
+        'contrast (8.66 dB) by 3 dB". The target is detected from **2 % of the direct wave** at '
+        '$(0.90, 1.90, 0.50)$ m and from **5 %** at $(0.60, 1.20, 0.50)$ m, i.e. between $-34$ and $-26$ dB '
+        'relative to the direct wave. The real data show no compact peak above the null at those levels, so '
+        'any compact metal return in these regions is weaker than about $-26$ dB, which for a metal object '
+        '17-25 dB below the wall echo of $-9.3$ dB is implausible. The honest reading is therefore that the '
+        'objects are present as extended, strong clutter that this aperture cannot focus into a point, not '
+        'that they are too weak to see. This is an empirical limit conditional on the wall-scene control, not '
+        'a statistically calibrated one.'))
+A(('table', dict(
+    caption='Table 16. Measured detection limit of the differential pipeline. Amplitude is the fraction of the '
+            'channel direct wave; a level is detected when its box contrast exceeds the null box contrast '
+            '(8.66 dB) by 3 dB. Scripts `code/r12_diff.py`, `code/r13_limit.py`, numbers in '
+            '`notes/r12-diff.json`, `notes/r13-limit.json`.',
+    cols=['injected level', 'contrast at (0.90,1.90,0.50)', 'detected', 'contrast at (0.60,1.20,0.50)', 'detected'],
+    rows=[['0 % (real data)', '4.85 dB', 'no', '3.78 dB', 'no'],
+          ['2 % (-34 dB)', '12.43 dB', 'YES', '7.47 dB', 'no'],
+          ['5 % (-26 dB)', '17.55 dB', 'YES', '15.42 dB', 'YES']],
+    widths=[3.0, 4.4, 1.8, 4.4, 1.8], fs=7.5,
+    note='The level-0 row is the real differential: no detection at either position. The null box contrast is '
+         '8.66 dB, so the criterion needs 11.66 dB.')))
+
 A(('h1', '13. Error Budget and Consistency'))
-A(('p', 'Table 14 collects the contributions to the depth uncertainty of the reported wall positions. The dominant '
+A(('p', 'Table 17 collects the contributions to the depth uncertainty of the reported wall positions. The dominant '
         'term is not the electronics but the geometry of the pulse: a 1 ns compressed pulse is 15 cm of two-way '
         'range, so a single peak can only be located to about half of that even with infinite signal-to-noise ratio, '
         'and the significance of a peak determines how much better than that it can be. The 11.4 cm zero point is '
         'calibrated away on the ranging batch and contributes only its residual, 1.6 cm.'))
 A(('table', dict(
-    caption='Table 16. Error budget for the reported depths. Each entry names the script that measures it.',
+    caption='Table 17. Error budget for the reported depths. Each entry names the script that measures it.',
     cols=['source', 'magnitude', 'effect on a reported depth', 'script'],
     rows=[['compressed pulse width (1 ns, 15 cm two-way)', '15 cm', '$\\pm 7$ cm for a single look', '`q1_report.py`'],
           ['zero point of the acquisition', '11.4 cm', 'calibrated; residual 1.6 cm', '`q25_rmse.py`'],
@@ -877,13 +915,6 @@ A(('p', 'For one round we reported an 18.1 cm RMSE and a 0.16 correlation on the
         'peak by up to 50 cm; using the matched-filter peak of reference channel 36 and all available packets '
         'reduces the RMSE to 1.7 cm. The earlier specular-tilt story was an untested rationalisation of a software '
         'error, and we retract it explicitly.'))
-A(('h2', '14.5 A 13.6 degree metal ridge that was not there'))
-A(('p', 'For one round we reported a metal ridge at 1.87 m apparent with a 45 cm width and a 13.6 degree strike '
-        'and used it to place the targets at $x \\approx 0.6-1.2$ m. The feature is real but the slant is not: '
-        'the per-column maximum switches between two flat features (1.87 m in 87 of 161 columns, 1.60-1.65 m in '
-        'the rest), and a regression through a switching argmax manufactures a slope. The majority group alone '
-        'gives 0.000 degrees and the 63-channel recomputation gives 1.01 degrees. We retract the slant and the '
-        'position it implied.'))
 A(('p', 'Two caveats on the wall result cannot be removed with these data. The 1.23 m ridge is present in both '
         'Attachment 3 scenes and its depth coincides with the second tooth of a 4.25 ns periodic ripple '
         '(0.6375, 1.275, 1.9125, 2.55 m apparent), which is why we classify it as instrument structure rather '
