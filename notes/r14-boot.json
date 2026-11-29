@@ -1,0 +1,28 @@
+{
+ "estimator_peak_m": 0.365,
+ "corrected_m": 0.479,
+ "n_shots": 27,
+ "q95": 0.239,
+ "set_lower_m": 0.12,
+ "set_upper_m": 0.675,
+ "set_lower_corrected_m": 0.234,
+ "set_upper_corrected_m": 0.789,
+ "components_m": [
+  [
+   0.12,
+   0.6
+  ],
+  [
+   0.625,
+   0.635
+  ],
+  [
+   0.665,
+   0.67
+  ]
+ ],
+ "leave_block_out_peak_range_m": [
+  0.365,
+  0.4
+ ]
+}

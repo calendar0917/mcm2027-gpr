@@ -79,10 +79,11 @@ A(('p', 'For **Problem 2.1** a gain $(\\max(y, y_0)/y_0)^{\\alpha}$ with $\\alph
         'traced to a 0.76 ns delay zero rather than to $c/2B$.'))
 A(('p', 'For **Problem 2.2** the 33 wall shots are imaged on a 5 cm grid. In absolute units (sum of 63 channel '
         'envelopes, direct wave = 1 per channel) the wall scene adds +6.0 to +6.9 units between 0.22 and 0.50 m '
-        'relative to the metal scene and nothing beyond 0.55 m. With the measured +11.4 cm zero point the '
-        'feature lies at **0.37-0.41 m apparent-corrected**, but the near-field lobe is a single monotone '
-        'structure with no second maximum: we therefore report **front wall A as not uniquely located**, with the '
-        'feature confined to 0.37-0.41 m rather than pinned to one surface. **The back wall B was not detected**: the 1.23 m ridge appears in the metal scene and in '
+        'relative to the metal scene and nothing beyond 0.55 m. A block bootstrap over the 27 registered shot '
+        'pairs puts the differential-lobe maximum at **0.48 m with an aperture-sensitivity interval of '
+        '0.48-0.51 m**, but the simultaneous 95 % set for which depth could be the maximum spans 0.23-0.79 m, '
+        'because the profile is shallow: we therefore report **front wall A as not uniquely located**, with a '
+        'quantified localisation uncertainty. **The back wall B was not detected**: the 1.23 m ridge appears in the metal scene and in '
         'the empty field with *higher* significance (4.9 and 8.1 dB) than in the wall scene (3.6 dB), so it is a '
         'scene-independent instrument structure rather than a wall. The inter-channel coherence inside the two '
         'bands is 0.20 and 0.10 against 0.876 for a known wall echo, so even the A position is an estimate of a '
@@ -438,9 +439,14 @@ A(('p', 'The direction of that change needs a correction, and three candidate ex
         'at 1.30 and 1.35 m, and the deeper peak moves 5 cm when the monotone gain is applied, so that column'
         'change alone accounts for the apparent increase. The verdict is (i)+(iii): the gain law acts as'
         'designed, the residual 1.47-versus-1.73 gap (15 %) is a peak-selection effect on a profile whose'
-        '1.35 m peak sits on the skirt of the near lobe, and the earlier claim of improved back-wall'
-        'visibility is withdrawn. The gain widens the displayed dynamic range; it does not change the'
-        'detection statistic.'))
+        '1.35 m peak sits on the skirt of the near lobe - that attribution is a conjecture, not a '
+        'measurement. Two structural points bound what can be claimed. The gain law is theoretically'
+        'consistent but not experimentally validated: validating it needs repeated returns from the same'
+        'calibrated reflector at several known depths through the same wall, with matched target-absent'
+        'measurements, and this data set does not contain that configuration. And because the gain multiplies'
+        'the migrated image it is invertible, so it adds no detection information: a gain-normalised statistic'
+        'is unchanged and only an unnormalised display contrast changes. The earlier claim of improved'
+        'back-wall visibility is therefore withdrawn.'))
 A(('table', dict(
     caption='Table 6. Range-dependent gain of (3). Factors at selected depths and the resulting front-to-back peak '
             'ratio. Script `code/q21_gaincheck.py`, numbers in `notes/q21-gaincheck.json`.',
@@ -571,11 +577,19 @@ A(('fig', ('figures/fig7_scene_diff.png', 'Figure 7. (a) Absolute depth profiles
            'wall minus metal: the wall adds a 24 cm wide lobe at 0.25-0.50 m and removes 5-7 units beyond 1.15 m. '
            'Numbers: `notes/q25-scene.json`.', 14.5)))
 A(('h2', '11.4 Position and strike of the two walls'))
-A(('p', 'Combining the catalogue with the differential gives Table 9. The front wall A is the near lobe: it is the '
-        'only feature the wall adds, its apparent-depth plateau runs from 0.26 to 0.30 m, and after the zero-point '
-        'correction of (2) the lobe lies at 0.37-0.41 m. The lobe has no resolvable second maximum between 0.30 '
-        'and 0.47 m (`code/r7_Afaces.py`, `notes/r7-Afaces.json`), so the two apparent depths 0.37 and 0.47 m '
-        'are samples of one structure rather than the two faces of the 10.5 cm slab: **A is not uniquely located**. '
+A(('p', 'Combining the catalogue with the differential gives Table 9. The front wall A is the near lobe, the only '
+        'feature the wall adds. Its location is now given as an interval rather than a number. A block bootstrap '
+        'over the 27 registered shot pairs (blocks of three consecutive shots, 2000 replicates, centred '
+        'repeat residuals) gives a differential-lobe maximum at 0.365 m apparent, corrected 0.479 m, and a '
+        '**simultaneous 95 % set** for the depth that could be the profile maximum spanning 0.12-0.675 m '
+        'apparent (`code/r14_boot.py`, `notes/r14-boot.json`). The set is wide because the profile is shallow: '
+        'the bootstrap maximum deviation is 0.239 of the peak, so almost any depth on the skirt is admissible. '
+        'A leave-three-consecutive-shots-out test gives a much tighter **aperture-sensitivity interval** of '
+        '0.365-0.400 m apparent, i.e. 0.479-0.514 m corrected. We report the second as the localisation '
+        'uncertainty and the first as the reason we call A *not uniquely located*; neither is a confidence '
+        'interval in the strict sense, because independent repeat residuals are limited. The lobe also has no '
+        'resolvable second maximum between 0.30 and 0.47 m (`code/r7_Afaces.py`, `notes/r7-Afaces.json`), so the '
+        'two depths are samples of one structure rather than the two faces of the 10.5 cm slab. '
         'We do **not** report '
         'a back wall. The ridge near 1.23 m appears in all three scenes and is *strongest where there is no wall*: '
         'its significance is 8.1 dB in the empty field, 4.9 dB in the metal scene and 3.6 dB in the wall scene. '
@@ -617,7 +631,7 @@ A(('table', dict(
             'features. Significance is measured against the local profile floor in the same scene. Scripts '
             '`code/r10_coords.py`, `notes/r10-coords.json`.',
     cols=['feature / estimator', 'raw depth (m)', 'corrected (m)', 'empty-field sig. (dB)', 'wall sig. (dB)', 'verdict'],
-    rows=[['near lobe, 2-D differential', '0.30', '0.414', '3.12', '7.85', 'wall-specific; A not uniquely located'],
+    rows=[['near lobe, registered differential', '0.365', '0.479', '3.12', '7.85', 'wall-specific; interval 0.479-0.514'],
           ['near band, 3-D volume', '0.20-0.42', '0.31-0.53', '-', '1.09', 'same volume feature, not a second wall'],
           ['1.23 m ridge, 2-D', '1.27', '1.384', '8.13', '3.61', 'not detected: stronger with no wall'],
           ['1.26 m band, 3-D', '1.26', '1.374', '-', '-', 'same ridge, different estimator'],
@@ -934,8 +948,10 @@ A(('p', 'The quantitative results are: a 0.68 cm ranging RMSE on the twenty know
         'to +1 cm with 28-38 cm widths, which excludes a factor-of-two depth error and fixes the operator bias; and a '
         'de-biased migration RMSE of 1.64 cm on the twenty ranging groups with a 0.76 ns delay zero traced to the '
         'acquisition rather than to the mathematics.'))
-A(('p', 'For the wall scene we report **front wall A as not uniquely located**: the only wall-specific feature '
-        'is a near-field lobe spanning corrected depths 0.37-0.41 m with no resolvable second face, and state that '
+A(('p', 'For the wall scene we report **front wall A as not uniquely located**, in interval form: the '
+        'differential-lobe maximum is at 0.48 m corrected with an aperture-sensitivity interval of 0.48-0.51 m, '
+        'but the simultaneous 95 % set spans 0.23-0.79 m, so no single surface is established, and there is no '
+        'resolvable second face. We state that '
         '**the back wall B was not detected**: the 1.23 m ridge is '
         'strongest in the empty field (8.1 dB) and is reproduced by a two-parameter model with no second wall. Even '
         'the A depth is an estimate of a feature, not a confirmed surface: the inter-channel coherence inside the '
