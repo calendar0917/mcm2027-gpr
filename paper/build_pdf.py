@@ -25,6 +25,7 @@ DEJ = '/nix/store/9in52340xwg0r3h0dzm6w925ixl2rq54-dejavu-fonts-2.37/share/fonts
 FF = {'r': LIB + 'LiberationSerif-Regular.ttf', 'b': LIB + 'LiberationSerif-Bold.ttf',
       'i': LIB + 'LiberationSerif-Italic.ttf', 'bi': LIB + 'LiberationSerif-BoldItalic.ttf',
       'm': DEJ + 'DejaVuSansMono.ttf'}
+CJK = '/nix/store/a9jx9h2bx20lnl3vrqmkz1q3jgpxqaaw-noto-fonts-cjk-sans-2.004/share/fonts/opentype/noto-cjk/NotoSansCJK-VF.otf.ttc'
 FB = DEJ + 'DejaVuSans.ttf'
 FBI = DEJ + 'DejaVuSans-Oblique.ttf'
 SPACE_CH = '\ue004'
@@ -67,6 +68,10 @@ def pick(ch, st):
         return prim
     if st == 'm':
         return FF['m']
+    if ord(ch) in (0xe000, 0xe001, 0xe002, 0xe003, 0xe004):
+        return FF['r']
+    if (0x2e80 <= ord(ch) <= 0x9fff or 0xff00 <= ord(ch) <= 0xffef) and os.path.exists(CJK):
+        return CJK
     for alt in ((FBI if st in ('i', 'bi') else FB), FB):
         if os.path.exists(alt) and has_glyph(alt, ch):
             return alt
@@ -357,6 +362,24 @@ class Doc:
                                                 color='0.45', lw=.4, ls=(0, (1, 2))))
         self.page.y -= s * 1.45 / 72.0
 
+    def front_page(self, lines, size=10.5, title=None, gap=1.5):
+        """One template page drawn top-to-bottom, with a centred title if given."""
+        self.newpage() if self.n > 1 or self.page.y < PH - MT - 0.1 else None
+        if title:
+            chars = [(c, 0, 'b') for c in demath(title)]
+            sz = 15.0
+            while wchars(chars, sz) > TW and sz > 10:
+                sz -= 0.5
+            draw(self.page.fig, ML + (TW - wchars(chars, sz)) / 2,
+                 self.page.y - sz * 1.6 / 72.0, chars, sz)
+            self.page.y -= sz * 2.4 / 72.0
+        for ln, style, sz in lines:
+            t = demath(ln).replace('\ue000', '').replace('\ue001', '').replace('\ue002', '').replace('\ue003', '')
+            chars = [(c, 0, style) for c in t]
+            self.need(sz * 1.6 / 72.0)
+            draw(self.page.fig, ML, self.page.y - sz * 0.3 / 72.0, chars, sz)
+            self.page.y -= sz * (gap / 10.0) / 72.0
+
     def finish(self):
         self.page.flush(self.n)
         self.pdf.close()
@@ -374,7 +397,9 @@ def render(content, out, toc_pages=None):
     d = Doc(out)
     for item in content:
         k = item[0]
-        if k == 'title':
+        if k == 'front':
+            d.front_page(item[1], title=item[2] if len(item) > 2 else None)
+        elif k == 'title':
             d.page.y -= 0.1 * CM
             for t in item[1].split('\n'):
                 chars = [(c, 0, 'b') for c in demath(t)]

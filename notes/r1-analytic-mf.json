@@ -1,0 +1,50 @@
+{
+ "data1-42cm": {
+  "real": {
+   "peak_over_median": 1703.1,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 1.652
+  },
+  "analytic": {
+   "peak_over_median": 1703.1,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 2.336
+  }
+ },
+ "data4-62cm": {
+  "real": {
+   "peak_over_median": 1876.8,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 1.717
+  },
+  "analytic": {
+   "peak_over_median": 1876.8,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 2.428
+  }
+ },
+ "data6-121cm": {
+  "real": {
+   "peak_over_median": 2077.2,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 1.771
+  },
+  "analytic": {
+   "peak_over_median": 2077.2,
+   "peak_lag": 3999,
+   "peak_ch": 36,
+   "width_samples": 4,
+   "corr": 2.504
+  }
+ }
+}

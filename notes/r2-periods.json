@@ -1,0 +1,9 @@
+{
+ "n_packets": 3,
+ "n_periods": 12,
+ "raw_shape": [
+  64,
+  48000
+ ],
+ "inter_period_corr_median": 0.99996
+}

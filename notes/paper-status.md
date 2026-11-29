@@ -58,3 +58,19 @@
 - 数字可追溯自查：350 个数字 token，15 个非逐字命中，全部是四舍五入（0.020/3.52/5.03/5.51/10.51/14.80）、
   文献年份页码、2027、16000，均有来源。
 - 版面：总 26 页，**正文 21 页**（p3–p23）；缺字 0；LastResort/Type3 = 0。
+
+## W57 返工（2026-11-29）
+- 按 `论文核验报告.md` + GPT 裁定重做。模板页补齐：承诺书（A 题 / H095 / 姓名学号占位符 / 2026-12-4）、
+  Control Sheet（T1-T4/F1-F4）、Summary Sheet；章节按模板重排为 Introduction / Definitions / Assumptions /
+  Symbols / Data Collection and Processing / … / Conclusion / Strengths and Weaknesses / References。
+- P0：数据模型 8×16000 / 48000 点 / 12 周期；解析参考匹配滤波（250:1、0.70、3-4 样点）；A 降级为
+  "未唯一定位"（0.37-0.41 m 单一瓣，0.30-0.47 无第二极大，`notes/r7-Afaces.json`）；B "未探测到"
+  （空场显著度 8.1 dB > 墙 3.6 dB）；精度降到 5 mm 网格；公式集合 {0..63}；LFM/FMCW；AI 报告口径统一；
+  0 字节文件剔除说明。
+- P1 正结果：金属板 20 组 RMSE **1.74 cm**、相关 0.9973、去偏 1.08 cm（`notes/r3-metal-range.json`）；
+  12 周期相干峰增益实测 **0 dB**（周期本已相干到 1e-4），未写 +10.8 dB 的虚言。
+- 3.2 相干算子：注入自测 4 点全 0 cm 误差、真实记录注入精确恢复；真实数据仍无局域目标，诊断数字
+  （通道幅度比 69.3、max-over-channels 1.54、台位斜率 -0.63/+0.08/-0.60）在 `notes/r4-metal-image.json`。
+- 1.1 交付：`fig9_calresponse.png`（63 路幅相曲线）、`fig10_beforeafter.png`（ch36 校准前后波形/频谱）、
+  附录 Table A3（63 行校正量表，`notes/r6-caltable.json`）。
+- 版面：总 33 页，**正文 24 页**（p5-p28）；图 1-10、表 1-14 + A1-A4 编号连续；缺字 0、LastResort/Type3 = 0。
