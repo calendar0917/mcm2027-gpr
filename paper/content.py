@@ -155,13 +155,13 @@ A(('bul', 'The array lies in the $xOz$ plane and translates along $x$; the probl
 A(('bul', 'The propagation speed in air is $c = 3\\times10^8$ m/s; wall interiors are not calibrated for '
           'permittivity, so the thickness columns of Table 10 are conditional.'))
 A(('bul', 'The transmit waveform is nominally the stated LFM; channel responses are static within a group.'))
-A(('bul', 'The 12 periods of a group are coherent; measured adjacent-period correlation is 0.99996.'))
+A(('bul', 'The repeated periods of a group (8 to 16, depending on the file) are coherent; the measured adjacent-period correlation is 0.99996.'))
 
 A(('h1', '4. Symbols'))
 A(('table', dict(
     caption='Table 1. Symbols used throughout.',
     cols=['symbol', 'meaning', 'value'],
-    rows=[['$f_s$, $N_p$', 'sampling rate, samples per period', '4 GHz, 4000'],
+    rows=[['$f_s$ / $N_p$', 'sampling rate / samples per transmit period', '4 GHz / 4000'],
           ['$B$, $T_p$', 'bandwidth, sweep duration', '1.4 GHz, 1 $\\mu$s'],
           ['$b_i$', 'in-plane Tx-Rx baseline', '0.07-0.396 m'],
           ['$y_a$, $y$', 'apparent and corrected depth', '$y = y_a + 0.114$ m'],
@@ -423,8 +423,9 @@ A(('table', dict(
          'Both targets of Problem 1.3 are therefore answered.')))
 A(('p', 'Two negative controls belong to this result. Using the wall-batch `find_period_offset` on these '
         'multi-packet records raises the RMSE from 1.74 cm to 48.1 cm, and using the early direct peak for channel '
-        'phase raises it to 29.6 cm; both were tried and discarded. Conversely, **coherent averaging of the 12 '
-        'periods gives no 10.8 dB gain here**: the repeated periods are already coherent to about $10^{-4}$, so '
+        'phase raises it to 29.6 cm; both were tried and discarded. Conversely, **coherent averaging of the '
+        'available periods (8-16) gives no 10.8 dB gain here**: the repeated periods are already coherent to '
+        'about $10^{-4}$, so '
         'the coherent and incoherent compressed peaks coincide and the measured peak gain is 0.0 dB. The '
         'theoretical $10\\log_{10}12 = 10.79$ dB is a noise-floor reduction that is unobservable because the '
         'record floor lies roughly 50 dB below the compressed peak. We report this honestly: the coherence that is '
@@ -484,7 +485,7 @@ A(('p', 'Two honest caveats. The exponent was fitted on the same wall scene that
 A(('h1', '10. Validating the Operator: Synthetic Injection into Real Data'))
 A(('p', 'Before trusting any statement about a wall, we test the operator end to end by injecting a synthetic plane '
         'into real empty-field data. The injected waveform is the same real LFM as the problem statement (0.3-1.7 GHz, '
-        '$T_p = 1\\ \\mu$s, Hamming window, $A = 30000$), written into all three packets at the per-channel delay of '
+        '$T_p = 1\\ \\mu$s, Hamming window, $A = 30000$), written into every available transmit period at the per-channel delay of '
         '(1) for a plane at the chosen depth. Because the record is sampled at 4 GHz and the band is in the second '
         'Nyquist zone, the physical 3.7-2.3 GHz version of the same waveform aliases onto the identical digital '
         'sequence, so the injection is consistent with the acquisition. Crucially the injection keeps everything '
@@ -1020,7 +1021,7 @@ A(('p', '**Strengths.** The geometry, the dead-channel assignment and the plane-
         'the metal-plate batch reaches 1.7 cm RMSE once the period grid is corrected.'))
 A(('p', '**Weaknesses.** No clean plane echo appears in the wall scene: the in-band inter-channel coherence is 0.20 '
         'and 0.10 against 0.876 on a known wall, the 1.23 m ridge is strongest in the empty field, and the search '
-        'grid is 5 mm, so neither wall is uniquely localised. Averaging 12 periods gives no peak gain because they '
+        'grid is 5 mm, so neither wall is uniquely localised. Averaging the available periods gives no peak gain because they '
         'are already coherent, so the expected 10.8 dB does not materialise. Height is unresolved by an envelope '
         'operator over a 49 cm vertical aperture, and the wall permittivity was not measured, so the thickness '
         'columns of Table 10 are conditional.'))
@@ -1099,7 +1100,7 @@ A(('p', 'All scripts are Python 3 with NumPy and SciPy only, single process, and
 A(('table', dict(
     caption='Table A2. Claim-to-script map. Every number in the paper appears in one of these artefacts.',
     cols=['script', 'establishes', 'artefact'],
-    rows=[['`read_dat.py`', 'reads the .dat packet structure (3 packets x 8 channels x 4000 samples)', '-'],
+    rows=[['`read_dat.py`', 'reads the .dat packet layout: 3 packets x 8 channels x 16000 samples = 48000 per channel = 12 periods of 4000', '-'],
           ['`gload.py`, `gload3.py`', 'group loading, packet selection, period alignment', '-'],
           ['`geo_att3.py`', '8 x 16 staggered geometry, channel 27 transmitter, 5 cm staging', '-'],
           ['`q1_report.py`', 'per-channel delay/gain, geometric consistency, ranging on 20 groups', '`q1-numbers.json`'],
