@@ -250,6 +250,9 @@ A(('p', 'Table 3 collects the calibration statistics. The per-channel delays spa
         'which is exactly why the calibration is estimated on the direct-wave window only.'))
 A(('p', 'Figure 4 shows the representative channel 36 before and after the complex correction, in the time and '
         'frequency domains, and Table 3 collects the statistics.'))
+A(('p', 'Figure 2 shows the calibration results channel by channel: the estimated delays in (a), the gains in (b), '
+        'the direct-window coherence before and after the complex correction in (c), and the resulting 63-channel '
+        'coherent integration gain in (d).'))
 A(('p', 'The two self-check numbers requested for this link are the inter-channel coherence inside the direct-wave '
         'window, $\\Gamma = |\\sum_k z_k| / \\sum_k |z_k|$, and the 63-channel coherent integration gain, '
         '$20\\log_{10}(\\Gamma \\cdot 63)$, whose ceiling for perfect coherence is 36.0 dB. Calibration raises '
@@ -290,6 +293,9 @@ A(('fig', ('figures/fig9_calresponse.png', 'Figure 3. Per-channel complex respon
            '`code/r6_calplots.py`; full 63-row parameter table in Table A3.', 15.0)))
 A(('fig', ('figures/fig10_beforeafter.png', 'Figure 4. Representative channel 36: (a) direct-wave waveform before '
            'and after complex calibration, (b,c) magnitude spectrum before and after. Script `code/r6_calplots.py`.', 15.0)))
+A(('p', 'Figure 3 shows the full complex response $K_i(f)$ that is actually applied, magnitude in (a) and unwrapped '
+        'phase in (b), for all 63 live channels across the working band. Its shape is why a single scalar delay and '
+        'gain are an approximation: the phase is not exactly linear and the magnitude is not flat at the band edges.'))
 A(('p', 'Table 3 summarises the statistics of the per-channel correction; the complete 63-channel table of delay '
         'and gain values is given as Table A3 in the appendix so that the body stays within the 25-page limit. '
         'The table lists $g_i = 20\\log_{10}(\\mathrm{median}\\,rms / rms_i)$, i.e. the correction that brings each '

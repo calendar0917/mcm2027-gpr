@@ -1,0 +1,262 @@
+{
+ "F1": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   " response) or deliberately incoherent (the envelope back-projection). Figure 1 shows one calibrated channel after matc"
+  ]
+ },
+ "F10": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "pplied gain curve together with the ungained and gained profiles, and Figure 10 the corresponding section; the second s"
+  ]
+ },
+ "F11": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "or a reflector, and none of the wall assignments below depends on it. Figure 11 shows the applied gain curve together w"
+  ]
+ },
+ "F2": {
+  "total": 2,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   " the time and frequency domains, and Table 3 collects the statistics. Figure 2 shows the calibration results channel b"
+  ]
+ },
+ "F3": {
+  "total": 2,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "r of Section 6 legitimate.  # 7. Problem 1.2: Direct-Wave Suppression Figure 3 shows the full complex response K_i(f) "
+  ]
+ },
+ "F4": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "ctly why the calibration is estimated on the direct-wave window only. Figure 4 shows the representative channel 36 bef"
+  ]
+ },
+ "F5": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "much closer to the direct wave and there the same 3.8 dB does matter. Figure 5 plots the estimates against truth and T"
+  ]
+ },
+ "F6": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "3 dB, i.e. above the knee near -17 dB where the width starts to grow. Figure 6 and Table 7 give the sweep and the dete"
+  ]
+ },
+ "F7": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   " cm | 0.29 m, 9.64, 3.4 dB, 126 cm | not comparable (different batch) Figure 7 shows the three profiles and the differ"
+  ]
+ },
+ "F8": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "ure 10 the corresponding section; the second section (metal scene) is Figure 8.  # 10. Validating the Operator: Synthe"
+  ]
+ },
+ "F9": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "n and colour scale** in the wall (control) and metal (target) scenes. Figure 9 shows the XY, XZ and YZ maximum-intensi"
+  ]
+ },
+ "T1": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   " empirical zero-point correction of (2). **True depth** adds 0.114 m. Table 1 lists the symbols used throughout this "
+  ]
+ },
+ "T10": {
+  "total": 4,
+  "non_parenthetical": 4,
+  "ok": true,
+  "contexts": [
+   "iors are not calibrated for permittivity, so the thickness columns of Table 10 are conditional.   - The transmit wavef",
+   " of the two walls Combining the catalogue with the differential gives Table 10. The front wall A is the near lobe, the"
+  ]
+ },
+ "T11": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "h coordinate system.** The 2-D and 3-D sections are now reconciled in Table 11. The apparent depth is the raw migratio"
+  ]
+ },
+ "T12": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "ve skirt at 0.28-0.32 m as a control that is definitely not a target. Table 12 gives the three bands.   | band | floor"
+  ]
+ },
+ "T13": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "; the third coordinate is not independently localised in either case. Table 13 gives the quantitative detection test f"
+  ]
+ },
+ "T14": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "orts is two far-band depths with no lateral or vertical localisation. Table 14 lists the band statistics of the two vo"
+  ]
+ },
+ "T15": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "l, 27 shots | 1.60-2.40 | 1.82 | 0.16 | metal target (2-D value 1.87) Table 15 sets the injection self-test beside the"
+  ]
+ },
+ "T16": {
+  "total": 2,
+  "non_parenthetical": 2,
+  "ok": true,
+  "contexts": [
+   "ive and no object is declared detected here; the measured limit is in Table 16. **The cylinder and the shovel are repo",
+   "erion \"box contrast exceeds the null box contrast (8.66 dB) by 3 dB\" (Table 16). The target is recovered from **2 % of"
+  ]
+ },
+ "T17": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "dB, so the criterion is 11.66 dB.  # 13. Error Budget and Consistency Table 17 collects the contributions to the depth"
+  ]
+ },
+ "T18": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "uniquely located rather than as a measured surface.  # 15. Conclusion Table 18 is the one-page answer sheet. It states"
+  ]
+ },
+ "T2": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "rray coordinates, and the 63 live channels are used everywhere below. Table 2 lists the five batches used in this pap"
+  ]
+ },
+ "T3": {
+  "total": 3,
+  "non_parenthetical": 3,
+  "ok": true,
+  "contexts": [
+   "es the phase untouched and cannot align the channels.  ## 6.2 Results Table 3 collects the calibration statistics. Th",
+   " after the complex correction, in the time and frequency domains, and Table 3 collects the statistics. Figure 2 shows"
+  ]
+ },
+ "T4": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "me 3.8 dB does matter. Figure 5 plots the estimates against truth and Table 4 lists the four suppression variants.  #"
+  ]
+ },
+ "T5": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "2 after least-squares removal of the same-group direct-wave template. Table 5 gives the result for four variants.   |"
+  ]
+ },
+ "T6": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "earlier claim of improvedback-wall visibility is therefore withdrawn. Table 6 gives the factor at selected depths.   "
+  ]
+ },
+ "T7": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "ove the knee near -17 dB where the width starts to grow. Figure 6 and Table 7 give the sweep and the detection floor."
+  ]
+ },
+ "T8": {
+  "total": 4,
+  "non_parenthetical": 4,
+  "ok": true,
+  "contexts": [
+   " a width of a real feature.  ## 11.2 Peak catalogue of the wall scene Table 8 lists every local maximum of that profi",
+   " NOT a wall   | 1.34 | 8.50 | 2.6 | 183 | shoulder of B Read naively, Table 8 offers two candidate walls: a strong lo"
+  ]
+ },
+ "T9": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "ross-batch subtraction would confound the scene with the acquisition. Table 9 compares the peak catalogue of the thre"
+  ]
+ },
+ "TA1": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "tools. It is not counted in the 25-page limit.  ## A. Tools and roles Table A1 lists the tools and their roles.   | to"
+  ]
+ },
+ "TA2": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   ", its JSON output and the figure. The mapping from claim to script is Table A2. The public repository is at github.com"
+  ]
+ },
+ "TA3": {
+  "total": 1,
+  "non_parenthetical": 1,
+  "ok": true,
+  "contexts": [
+   "n; the complete 63-channel table of delay and gain values is given as Table A3 in the appendix so that the body stays "
+  ]
+ }
+}
