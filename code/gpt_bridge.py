@@ -41,22 +41,40 @@ class C:
 
 
 STATE = """(() => {
-  const aud = [...document.querySelectorAll('[data-message-author-role]')];
-  const ass = aud.filter(e => e.getAttribute('data-message-author-role') === 'assistant');
+  // ChatGPT ships two message DOMs: [data-message-author-role] on the node itself,
+  // and (newer) [data-conversation-role] on an sr-only heading whose ancestor is the
+  // message block. Support both, and never report busy for a zero-sized stop button
+  // (a hidden leftover after streaming finishes would hang the poller forever).
+  const visible = el => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  let aud = [...document.querySelectorAll('[data-message-author-role]')];
+  if (!aud.length) aud = [...document.querySelectorAll('[data-conversation-role]')];
+  const role = e => e.getAttribute('data-message-author-role') ||
+                     e.getAttribute('data-conversation-role') || '';
+  const boxOf = e => e.closest('div.block-BQZwFn') || e.parentElement || e;
+  const ass = aud.filter(e => role(e) === 'assistant');
   const last = ass[ass.length - 1] || null;
   const ed = document.querySelector('div.ProseMirror');
   const stop = [...document.querySelectorAll('button')].some(b => {
     const l = (b.getAttribute('aria-label') || b.innerText || '').trim();
-    return /^(Stop|Stop streaming|停止|停止生成|停止流式传输)$/.test(l) ||
-           b.getAttribute('data-testid') === 'stop-button';
+    const hit = /^(Stop|Stop streaming|停止|停止生成|停止流式传输)$/.test(l) ||
+                b.getAttribute('data-testid') === 'stop-button';
+    return hit && visible(b);
   });
   const model = [...document.querySelectorAll('button')]
       .find(b => (b.getAttribute('aria-label') || '') === '选择 ChatGPT 模型');
+  const lastText = last ? (boxOf(last).innerText || '')
+      .replace(/^(ChatGPT 说：|ChatGPT said:)\\s*/, '') : '';
   return {
     conv: (location.pathname.match(/\\/c\\/([0-9a-f-]{36})/) || [])[1] || null,
-    n_user: aud.filter(e => e.getAttribute('data-message-author-role') === 'user').length,
+    dom: aud.length && role(aud[0]) ? (aud[0].hasAttribute('data-conversation-role')
+        ? 'conversation-role' : 'author-role') : 'none',
+    n_user: aud.filter(e => role(e) === 'user').length,
     n_assistant: ass.length,
-    last_text: last ? (last.innerText || '') : '',
+    last_text: lastText,
     composer: ed ? (ed.innerText || '') : '',
     busy: stop,
     model: model ? (model.innerText || '').trim() : '',

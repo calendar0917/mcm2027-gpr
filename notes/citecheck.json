@@ -1,10 +1,11 @@
 {
  "F1": {
-  "total": 1,
-  "non_parenthetical": 1,
+  "total": 2,
+  "non_parenthetical": 2,
   "ok": true,
   "contexts": [
-   " response) or deliberately incoherent (the envelope back-projection). Figure 1 shows one calibrated channel after matc"
+   " response) or deliberately incoherent (the envelope back-projection). Figure 1 shows one calibrated channel after matc",
+   " cm) | `t1-control.json`   | `paper_figs.py` | figures for the paper (Figures 1-11) | `figures/*.png`   | ch | \u03c4_i (ns)"
   ]
  },
  "F10": {
@@ -36,7 +37,7 @@
   "non_parenthetical": 1,
   "ok": true,
   "contexts": [
-   "r of Section 6 legitimate.  # 7. Problem 1.2: Direct-Wave Suppression Figure 3 shows the full complex response K_i(f) "
+   "r of Section 8 legitimate.  # 7. Problem 1.2: Direct-Wave Suppression Figure 3 shows the full complex response K_i(f) "
   ]
  },
  "F4": {
@@ -113,11 +114,12 @@
   ]
  },
  "T12": {
-  "total": 1,
-  "non_parenthetical": 1,
+  "total": 2,
+  "non_parenthetical": 2,
   "ok": true,
   "contexts": [
-   "ve skirt at 0.28-0.32 m as a control that is definitely not a target. Table 12 gives the three bands.   | band | floor"
+   "ve skirt at 0.28-0.32 m as a control that is definitely not a target. Table 12 gives the three bands.   | band | floor",
+   "n 2-D | negative result within the computed volume (domain margins of Table 12 note)   | 3.2 metal volume | neither cy"
   ]
  },
  "T13": {
@@ -133,7 +135,7 @@
   "non_parenthetical": 1,
   "ok": true,
   "contexts": [
-   "orts is two far-band depths with no lateral or vertical localisation. Table 14 lists the band statistics of the two vo"
+   "three-dimensional reconstruction of the metal targets would be false. Table 14 lists the band statistics of the two vo"
   ]
  },
  "T15": {
@@ -141,7 +143,7 @@
   "non_parenthetical": 1,
   "ok": true,
   "contexts": [
-   "l, 27 shots | 1.60-2.40 | 1.82 | 0.16 | metal target (2-D value 1.87) Table 15 sets the injection self-test beside the"
+   "60-2.40 | 1.82 | 0.16 | metal-scene-specific ridge (2-D value 1.87 m) Table 15 sets the injection self-test beside the"
   ]
  },
  "T16": {
@@ -166,7 +168,7 @@
   "non_parenthetical": 1,
   "ok": true,
   "contexts": [
-   "uniquely located rather than as a measured surface.  # 15. Conclusion Table 18 is the one-page answer sheet. It states"
+   "uniquely located rather than as a measured surface.  # 15. Conclusion Table 18 states, for each sub-problem, what is a"
   ]
  },
  "T2": {
@@ -224,7 +226,7 @@
   "ok": true,
   "contexts": [
    " a width of a real feature.  ## 11.2 Peak catalogue of the wall scene Table 8 lists every local maximum of that profi",
-   " NOT a wall   | 1.34 | 8.50 | 2.6 | 183 | shoulder of B Read naively, Table 8 offers two candidate walls: a strong lo"
+   "0 | 2.6 | 183 | shoulder of the scene-independent ridge Read naively, Table 8 offers two candidate walls: a strong lo"
   ]
  },
  "T9": {
