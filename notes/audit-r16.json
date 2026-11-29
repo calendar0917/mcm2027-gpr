@@ -1,0 +1,127 @@
+{
+ "pass": 24,
+ "fail": 0,
+ "failures": [],
+ "passed": [
+  [
+   "metal RMSE",
+   "1.74",
+   "r3 V0 rmse"
+  ],
+  [
+   "metal corr",
+   "0.9973",
+   "r3 V0 corr"
+  ],
+  [
+   "metal max",
+   "3.49",
+   "r3 V0 max"
+  ],
+  [
+   "metal debiased",
+   "1.08",
+   "r3 V0 debiased"
+  ],
+  [
+   "gain defB",
+   "1.47",
+   "r9 defB"
+  ],
+  [
+   "gain predicted",
+   "1.73",
+   "r9 predicted"
+  ],
+  [
+   "gain naive",
+   "2.81",
+   "q21 gained ratio"
+  ],
+  [
+   "A raw peak",
+   "0.365",
+   "r14 peak"
+  ],
+  [
+   "A set span",
+   "0.675",
+   "r14 set upper"
+  ],
+  [
+   "A lbo lo",
+   "0.365",
+   "r14 lbo lo"
+  ],
+  [
+   "A lbo hi",
+   "0.4",
+   "r14 lbo hi"
+  ],
+  [
+   "A lbo hi corr",
+   "0.514",
+   "r14 lbo+0.114"
+  ],
+  [
+   "A q95",
+   "0.239",
+   "r14 q95"
+  ],
+  [
+   "null box",
+   "8.66",
+   "r13 null box"
+  ],
+  [
+   "limit 2pct contrast",
+   "12.43",
+   "r13 A=0.02 contrast"
+  ],
+  [
+   "diff/median",
+   "9.5",
+   "r12 diff over_median"
+  ],
+  [
+   "null/median",
+   "10.0",
+   "r12 null over_median"
+  ],
+  [
+   "diff far contrast",
+   "17.6",
+   "r12 far diff"
+  ],
+  [
+   "null far contrast",
+   "14.3",
+   "r12 far null"
+  ],
+  [
+   "amp ratio",
+   "69.3",
+   "r4diag amplitude ratio"
+  ],
+  [
+   "max-over-ch",
+   "1.54",
+   "r4diag max-over-channels"
+  ],
+  [
+   "slope a",
+   "0.63",
+   "r4 slope 0.95-1.15"
+  ],
+  [
+   "slope b",
+   "0.08",
+   "r4 slope 1.19-1.27"
+  ],
+  [
+   "slope c",
+   "0.6",
+   "r4 slope 1.80-1.95"
+  ]
+ ]
+}
