@@ -1,0 +1,10 @@
+start: assistant=1 files=4
+attached MCM2027_A.pdf (chips 0->4, named=True)
+attached MCM2027_A.docx (chips 4->8, named=True)
+composer chars: 2067 (prompt 2044)
+accepted after 3.0 s, conv=6b0beabe-c1b8-83ee-a59b-fdea55cdb907
+    60s  chars=20462 busy=False
+   120s  chars=20462 busy=False
+   180s  chars=20462 busy=False
+   240s  chars=20462 busy=False
+   300s  chars=20462 busy=False

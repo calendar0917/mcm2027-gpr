@@ -51,20 +51,34 @@ class C:
 
 
 STATE = """(() => {
-  const aud = [...document.querySelectorAll('[data-message-author-role]')];
-  const ass = aud.filter(e => e.getAttribute('data-message-author-role') === 'assistant');
+  // Two message DOMs: [data-message-author-role] on the node, or (newer)
+  // [data-conversation-role] on an sr-only heading inside the message block.
+  // A stop button that survives streaming at 0x0 would otherwise pin busy forever.
+  const visible = el => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  let aud = [...document.querySelectorAll('[data-message-author-role]')];
+  if (!aud.length) aud = [...document.querySelectorAll('[data-conversation-role]')];
+  const role = e => e.getAttribute('data-message-author-role') ||
+                     e.getAttribute('data-conversation-role') || '';
+  const boxOf = e => e.closest('div.block-BQZwFn') || e.parentElement || e;
+  const ass = aud.filter(e => role(e) === 'assistant');
   const last = ass[ass.length - 1] || null;
   const ed = document.querySelector('div.ProseMirror');
   const stop = [...document.querySelectorAll('button')].some(b => {
     const l = (b.getAttribute('aria-label') || b.innerText || '').trim();
-    return /^(Stop|Stop streaming|停止|停止生成|停止流式传输)$/.test(l) ||
-           b.getAttribute('data-testid') === 'stop-button';
+    const hit = /^(Stop|Stop streaming|停止|停止生成|停止流式传输)$/.test(l) ||
+                b.getAttribute('data-testid') === 'stop-button';
+    return hit && visible(b);
   });
   return {
     conv: (location.pathname.match(/\\/c\\/([0-9a-f-]{36})/) || [])[1] || null,
-    n_user: aud.filter(e => e.getAttribute('data-message-author-role') === 'user').length,
+    n_user: aud.filter(e => role(e) === 'user').length,
     n_assistant: ass.length,
-    last_text: last ? (last.innerText || '') : '',
+    last_text: last ? (boxOf(last).innerText || '')
+        .replace(/^(ChatGPT 说：|ChatGPT said:)\\s*/, '') : '',
     composer: ed ? (ed.innerText || '') : '',
     busy: stop,
     n_files: document.querySelectorAll('input[type=file]').length,
@@ -131,6 +145,7 @@ def main():
           flush=True)
     if st.get('n_assistant') and not a.reuse:
         sys.exit('refusing: current page already has messages; use --reuse or a fresh chat')
+    base_n, base_txt = st.get('n_assistant') or 0, st.get('last_text') or ''
 
     for f in a.attach:
         attach(c, f)
@@ -160,8 +175,8 @@ def main():
         txt = st.get('last_text') or ''
         if txt and txt != last:
             last, last_change = txt, time.time()
-        if (st.get('n_assistant') or 0) >= 1 and txt and not st.get('busy') \
-                and time.time() - last_change > a.settle:
+        if (st.get('n_assistant') or 0) > base_n and txt and txt != base_txt \
+                and not st.get('busy') and time.time() - last_change > a.settle:
             break
         if int(time.time() - t0) % 60 < 3:
             print('  %4ds  chars=%d busy=%s' % (time.time() - t0, len(txt), st.get('busy')),

@@ -53,9 +53,9 @@ A(('subtitle', '2027 UESTC Mathematical Contest in Modeling, Problem A'))
 
 A(('h1n', 'Summary'))
 A(('p', 'We process a 64-channel LFM/FMCW ground-penetrating-radar data set acquired with one transmitter '
-        'and 63 receivers on a staggered 8 x 16 Vivaldi array. Each file holds three packets of 8 channels x '
-        '16000 samples, so a group gives 64 channels of 48000 samples at $f_s = 4$ GHz: 12 complete 1 $\\mu$s '
-        'LFM/FMCW periods. Adjacent periods correlate at 0.99996 and are coherently averaged. The digital band is '
+        'and 63 receivers on a staggered 8 x 16 Vivaldi array. Most files hold three packets of 8 channels x '
+        '16000 samples, so a group gives 64 channels of 48000 samples at $f_s = 4$ GHz - 12 complete 1 $\\mu$s '
+        'LFM/FMCW periods; the metal-plate ranging batch has 2-4 packets per file (8-16 periods, Section 8.4). Adjacent periods correlate at 0.99996 and are coherently averaged. The digital band is '
         '0.3-1.7 GHz with the physical 2.3-3.7 GHz band in the second Nyquist zone aliased into the digital band, and the transmitter is '
         'channel 27, identified by a dead-channel test (rms 26.5 against $1.1\\times10^4$).'))
 A(('p', 'For **Problem 1.1** we estimate a per-channel delay, gain and residual phase by a frequency-weighted '
@@ -171,8 +171,8 @@ A(('table', dict(
 
 A(('h1', '5. Data Collection and Processing'))
 A(('h2', '5.1 File structure and the 64-channel mapping'))
-A(('p', 'Each group of a scene is stored as eight files `<tag>_0.dat` ... `<tag>_7.dat`. A file contains three '
-        'packets. The header gives `num = 16000` and `len = 16`, so a packet holds 128000 int16 values arranged as '
+A(('p', 'Each group of a scene is stored as eight files `<tag>_0.dat` ... `<tag>_7.dat`. A file usually contains three '
+        'packets (the metal-plate ranging batch has 2-4, Section 8.4). The header gives `num = 16000` and `len = 16`, so a packet holds 128000 int16 values arranged as '
         '**8 channels of 16000 samples**, and three packets give 48000 samples per channel. Reading the eight '
         'files of a group therefore yields $8\\times8 = 64$ real sequences of 48000 samples, i.e. 12 complete '
         'transmit periods of $N_p = 4000$ samples. Because acquisition does not start on a period boundary, we '
@@ -279,8 +279,8 @@ A(('p', 'A second and stricter check is available once the geometry is fixed. Fo
         'distances by cross-correlating each channel against reference channel 24 inside a $\\pm 12$-sample window '
         'centred on $L_i$, with FFT oversampling so that the correlation peak is located to 1/32 of a sample. The '
         'result is a common offset of 0.00 samples, a cross-channel spread of 0.03 samples (7 ps), a repeatability of '
-        '0.03 samples over the twenty groups, and a correlation-peak coherence of 0.876. In other words the 64 '
-        'channels are aligned to 7 ps on the echo path as well as on the direct path, and the staggered geometry '
+        '0.03 samples over the twenty groups, and a correlation-peak coherence of 0.876. In other words the 63 live '
+        'receiver channels are aligned to 7 ps on the echo path as well as on the direct path, and the staggered geometry '
         'plus the channel-27 transmitter assignment reproduces the measured delays without free parameters. This is '
         'the strongest single validation in the paper, and it is what makes the shallow-hyperbola operator of Section 8 legitimate.'))
 A(('fig', ('figures/fig2_calibration.png', 'Figure 2. Channel calibration. (a) Estimated per-channel delay, '
@@ -364,8 +364,8 @@ A(('p', 'The plane-migration estimate is not the same estimator as the peak fit 
         'at +1 cm. It is therefore a delay zero of the acquisition chain, 0.76 ns, i.e. 3.0 samples at 4 GHz. We '
         'adopt the empirical constant'))
 A(('eq', '$y_{true} = y_a + 0.114\\ \\mathrm{m},\\qquad 0.114\\ \\mathrm{m} \\leftrightarrow 0.76\\ \\mathrm{ns}$', '2'))
-A(('p', 'and we explicitly do *not* interpret it as $c/2B = 10.7$ cm. The two numbers are differ by 0.7 cm from each '
-        'other, which is exactly why the error is easy to make: the migration profile of a compressed pulse peaks '
+A(('p', 'and we explicitly do *not* interpret it as $c/2B = 10.7$ cm. The two numbers differ by 0.7 cm, '
+        'which is exactly why the error is easy to make: the migration profile of a compressed pulse peaks '
         'slightly before the true range, and the temptation is to call that offset the resolution cell. The injection '
         'test separates the two effects and shows that only 1 of the 11.4 cm belongs to the operator.'))
 A(('p', 'Where does a 0.76 ns common delay come from? The calibration of Section 6 estimates the response of each '
