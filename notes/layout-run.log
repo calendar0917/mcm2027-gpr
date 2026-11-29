@@ -8,3 +8,8 @@ accepted after 3.0 s, conv=6b0beabe-c1b8-83ee-a59b-fdea55cdb907
    180s  chars=20462 busy=False
    240s  chars=20462 busy=False
    300s  chars=20462 busy=False
+   360s  chars=172 busy=True
+   420s  chars=816 busy=True
+   480s  chars=2143 busy=True
+   541s  chars=4980 busy=True
+reply chars 6707 -> notes/layout-review.json

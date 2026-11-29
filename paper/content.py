@@ -44,8 +44,7 @@ A(('front', [
 
 A(('front', [
     ('2027 Mathematical Contest in Modeling (MCM) Summary Sheet', 'b', 12.0),
-    ('', 'r', 10.5),
-], None))
+], None, 1.15))
 
 # ============================ 1. TITLE + SUMMARY ============================
 A(('title', 'Single-Transmitter, Multi-Receiver GPR: Channel Calibration, Direct-Wave\nSuppression, Ranging and Imaging with a 64-Element Staggered Vivaldi Array'))

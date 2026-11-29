@@ -1,0 +1,144 @@
+
+# 13. Error Budget and Consistency
+Table 17 collects the contributions to the depth uncertainty of the reported wall positions. The dominant term is not the electronics but the geometry of the pulse: a 1 ns compressed pulse is 15 cm of range (30 cm round trip), so a single peak can only be located to about half of that even with infinite signal-to-noise ratio, and the significance of a peak determines how much better than that it can be. The 11.4 cm zero point is calibrated away on the ranging batch and contributes only its residual, 1.6 cm.
+[TABLE] Table 17. Error budget for the reported depths. Each entry names the script that measures it.
+  | source | magnitude | effect on a reported depth | script
+  | compressed pulse width (1 ns, 15 cm two-way) | 15 cm | ± 7 cm for a single look | `q1_report.py`
+  | zero point of the acquisition | 11.4 cm | calibrated; residual 1.6 cm | `q25_rmse.py`
+  | per-channel echo delay residual | 7 ps = 0.1 cm | negligible | `q25_xcorr.py`
+  | range interpolation (linear) | 0.4 cm | negligible | `envmig.py`
+  | ridge fit residual over 160 cm | 3 cm | strike uncertainty 1.1 deg | `q25_maps.py`
+  | assumed propagation speed c | √ε_r | scale error if ε_r ≠ 1 | -
+  | total for A | - | argmax set 0.23-0.79 m | -
+Two internal consistency relations are worth stating. (i) The migration bias measured on the ranging batch is -11.38 cm, i.e. the empirical +0.114 m correction, while the independently measured injection bias is +1 cm; these are different quantities and we do not claim that they close an error budget additively. (ii) The per-channel delay residual, 7 ps, is about 2.2 orders of magnitude below the compressed pulse width, which is why an incoherent sum loses almost nothing in resolution compared with a coherent one. (iii) The apparent strike of the 1.23 m ridge is 1.1 degrees in the wall scene and 2.4 degrees in the metal scene, which agree within the 3 cm ridge scatter.
+
+# 14. Negative Results and Limitations
+Four intermediate results of this work were wrong and were retracted. We report them because the path from each wrong result to its correction is the most transferable part of the analysis, and because a paper that reports only the survivors gives a false impression of how much of this data resists interpretation.
+
+## 14.1 A narrowband phasor migration
+Our first operator applied a single carrier phase exp(j2π F_cτ) with F_c = 1 GHz to a delay-and-sum over channels. It gave a clean-looking ridge near 1.3 m - and the same ridge appeared in the empty field, at the same depth, for a scene with no reflector there. The cause is a modelling error: a single carrier phase requires a small fractional bandwidth, and here B/F_c = 1.4, so across the band the phase of a delayed echo sweeps 1.4 cycles and a single-frequency correction aligns one frequency while scrambling the rest; the surviving structure is set by the band edges, i.e. by the instrument. The operator is retained as deprecated and is not used anywhere in this paper.
+
+## 14.2 A spurious per-channel delay spread of 0.86 ns
+A first attempt to measure the per-channel echo-path delay picked, for each channel, the maximum of the envelope inside a ± 20-sample window around the geometrically predicted lag, and took the spread of those positions as the channel error. That gave a cross-channel RMS of 0.86 ns, which was large enough to explain a failure to focus and was briefly adopted as the explanation. It was wrong: the envelope near the echo is a broad bump on a decaying skirt, so the position of its maximum is dominated by noise, and the reported spread was the width of the picker, not of the physics. Replacing the peak picker with an FFT-oversampled cross-correlation against a reference channel inside the echo window gives a spread of 0.03 samples, 7 ps. The lesson is general: a delay estimated by picking a maximum has an uncertainty of the order of the curvature of the peak, and on a skirt that can be an order of magnitude larger than the effect being measured.
+
+## 14.3 Peak widths of 127-270 cm
+We initially normalised each depth profile by its own maximum and then measured the width of every local maximum at half of *that* value. On a monotonically decaying profile this produces widths of 1.3 to 2.7 m for features that are really 25 to 50 cm wide, and it led us to conclude that the operator had no focusing power at all. In absolute units (Table 8) the same profile has a 47 cm lobe and a 52 cm ridge, both close to the 28-38 cm that the injection test predicts. The conclusion "the operator does not focus" was an artefact of the measurement, and the corrected conclusion is the opposite one.
+
+## 14.4 The metal-plate ranging batch was recovered
+For one round we reported an 18.1 cm RMSE on the metal plates and attributed it to specular tilt without testing that explanation. The root cause was the period grid (Section 7); the corrected chain gives 1.7 cm. The specular-tilt story was an untested rationalisation of a software error and is retracted.
+Two caveats on the wall result cannot be removed with these data. The 1.23 m ridge is present in both Attachment 3 scenes and its depth coincides with the second tooth of a 4.25 ns periodic ripple (0.6375, 1.275, 1.9125, 2.55 m apparent), which is why we classify it as instrument structure rather than as the back wall; and no reflector in the scene produces the channel-domain coherence of a clean plane echo (0.20 and 0.10 against 0.876 on a known wall), so the front wall is reported as not uniquely located rather than as a measured surface.
+
+# 15. Conclusion
+Table 18 states, for each sub-problem, what is answered and what is not.
+[TABLE] Table 18. Answers at a glance. "Status" distinguishes a measured answer from a bounded non-detection.
+  | sub-problem | answer | status
+  | 1.1 calibration | per-channel delay/gain/phase, 26.7 ps and 0.15 dB repeatability, coherence 0.276->0.508 | answered
+  | 1.2 suppression | direct wave -8.0 dB, wall echo -0.28 dB, signal-to-clutter +7.8 dB over 20 groups | answered
+  | 1.3 ranging | walls 0.68 cm RMSE (20 standoffs); metal plates 1.74 cm RMSE (20 standoffs) | answered
+  | 2.1 gain | law given and its behaviour verified as display-only; benefit to detection not demonstrated | partial: needs a target at known depths through the same wall
+  | 2.2 wall section | A not uniquely localised (argmax set 0.23-0.79 m); B not detected (8.1 dB with no wall) | partial: negative result, no unique position
+  | 3.1 wall volume | XY/XZ/YZ projections; the two bands are the same background ridge as in 2-D | negative result within the computed volume (domain margins of Table 12 note)
+  | 3.2 metal volume | neither cylinder nor shovel localised; detection limit of 2-5 % of the direct wave | answered as a bounded non-detection
+We have built and validated a processing chain for a single-transmitter, 63-receiver LFM/FMCW GPR with a staggered 8 x 16 Vivaldi array: frequency-weighted complex per-channel calibration, matched filtering against the reference waveform, channel-domain direct-wave suppression, and incoherent envelope back-projection. Each link is validated against a case with a known answer. The quantitative results are a 0.68 cm ranging RMSE on the twenty known wall standoffs, a coherence that rises 0.276 -> 0.508, a per-channel echo-delay residual of 7 ps that validates the geometry and the channel-27 assignment without free parameters, a synthetic-injection recovery accurate to +1 cm with 28-38 cm widths, and a de-biased migration RMSE of 1.64 cm with a 0.76 ns delay zero traced to the acquisition rather than to the mathematics.
+For the wall scene we report **front wall A as not uniquely localised**: the conditional bootstrap argmax set spans corrected depths 0.23-0.79 m without calibrated coverage, the peak position is stable under aperture deletion at 0.479-0.514 m, and there is no resolvable second face. We state that **the back wall B was not detected**: the 1.23 m ridge is strongest in the empty field (8.1 dB) and is reproduced by a two-parameter model with no second wall. Even the A depth is an estimate of a feature, not a confirmed surface: the inter-channel coherence inside the two bands is 0.20 and 0.10 against 0.876 for a known wall echo in the ranging batch, and the estimator grid is 5 mm. We prefer to state that than to report two walls with false confidence. For the metal scene we report that no laterally localised target is resolved, established with a coherent operator that recovers four injected points and a real-record injection exactly, and with three diagnostics (channel-amplitude ratio 69.3, max-over-channels peak 1.54, stage-band slopes -0.63/+0.08/-0.60). Height is in principle resolvable by the phase-based operator, but the real-data z peaks scatter over the whole grid, so no position is claimed.
+The most useful negative results are that a narrowband phasor migration produced a scene-independent ridge, that a peak-picking delay estimator produced a spurious 0.86 ns channel spread where cross-correlation gives 7 ps, that normalising a profile before measuring a width produced apparent peaks of 1.3-2.7 m, and that a regression through a two-valued argmax manufactured a 13.6 degree metal ridge out of two flat features. All four were caught by a control experiment - an empty field, a known distance, a synthetic injection, or a synthetic target - and we would argue that the controls, not the algorithms, are the transferable part of this work.
+
+## 15.1 Strengths and weaknesses
+**Strengths.** The geometry, the dead-channel assignment and the plane-delay law were each checked against independent measurements (the channel-27 rms test, the 7 ps echo-delay residual, the 1.016 slope on twenty known standoffs), every number is produced by a named script and stored as a JSON artefact, and the metal-plate batch reaches 1.7 cm RMSE once the period grid is corrected.
+**Weaknesses.** No clean plane echo appears in the wall scene: the in-band inter-channel coherence is 0.20 and 0.10 against 0.876 on a known wall, the 1.23 m ridge is strongest in the empty field, and the search grid is 5 mm, so neither wall is uniquely localised. Averaging the available periods gives no peak gain because they are already coherent, so the expected 10.8 dB does not materialise. Height is unresolved by an envelope operator over a 49 cm vertical aperture, and the wall permittivity was not measured, so the thickness columns of Table 10 are conditional.
+
+# References
+[1] D. J. Daniels, *Ground Penetrating Radar*, 2nd ed. London: IET, 2004.
+[2] H. M. Jol, Ed., *Ground Penetrating Radar Theory and Applications*. Amsterdam: Elsevier, 2009.
+[3] R. G. Vaughan, N. L. Scott and D. R. White, "The theory of bandpass sampling," *IEEE Trans. Signal Process.*, vol. 39, no. 9, pp. 1973-1984, 1991.
+[4] I. G. Cumming and F. H. Wong, *Digital Processing of Synthetic Aperture Radar Data*. Boston: Artech House, 2005.
+[5] M. Soumekh, *Synthetic Aperture Radar Signal Processing with MATLAB Algorithms*. New York: Wiley, 1999.
+[6] W. A. Schneider, "Integral formulation for migration in two and three dimensions," *Geophysics*, vol. 43, no. 1, pp. 49-76, 1978.
+[7] Ö. Yilmaz, *Seismic Data Analysis*. Tulsa: SEG, 2001.
+[8] M. Grasmueck, R. Weger and H. Horstmeyer, "Full-resolution 3D GPR imaging," *Geophysics*, vol. 70, no. 1, pp. K12-K19, 2005.
+[9] T. Counts, A. E. Gurbuz, W. R. Scott, J. H. McClellan and K. Kim, "Multistatic ground-penetrating radar experiments," *Geophysics*, vol. 72, no. 5, pp. K23-K30, 2007.
+[10] R. Streich and J. van der Kruk, "Accurate imaging of multicomponent GPR data based on exact radiation patterns," *IEEE Trans. Geosci. Remote Sens.*, vol. 45, no. 1, pp. 93-103, 2007.
+[11] S. M. Kay, *Fundamentals of Statistical Signal Processing: Estimation Theory*. Englewood Cliffs: Prentice Hall, 1993.
+[12] P. C. Hansen, *Rank-Deficient and Discrete Ill-Posed Problems*. Philadelphia: SIAM, 1998.
+
+# AI Use Report
+This report follows the competition requirement to disclose the use of AI tools. It is not counted in the 25-page limit.
+
+## A. Tools and roles
+Table A1 lists the tools and their roles.
+[TABLE] Table A1. AI tools used and the role of each.
+  | tool | role | what it did *not* do
+  | Web-based GPT (DeepSeek/ChatGPT web interface, "extra high" reasoning setting), 4 sessions | critiqued the modelling plan; listed candidate physical explanations; pointed out that the geometric inter-channel delay spread of this aperture cannot exceed 1.09 ns, which redirected the search for the failure away from geometry; reviewed the wording of the negative-results section | produced no number that appears in this paper
+  | Web-based GPT, fourth session (recorded in `notes/gpt-w21-reply.md`) | reviewed the corrected geometry, the cross-shot coherence test and the two-parameter counter-model | its earlier advice rested on the wrong (yOz) geometry, so the answer was recorded and not adopted
+  | Local calculation agent (this assistant), all numerical work | wrote and ran every script, computed every number, produced every figure and table | -
+
+## B. What was verified locally
+Every number in this paper was produced by a local script; the scripts were written and executed with AI assistance and the authors checked each artefact against the raw data. No quantitative value was taken from an AI answer without a local reproduction. The three retractions of Section 11 were each triggered by a control experiment computed locally - an empty-field comparison, the twenty known distances, and a synthetic injection - rather than by an AI suggestion, and in two cases the AI suggestion was wrong and was discarded: the initial hypothesis that the 127-270 cm widths were caused by per-channel delay spread was refuted by the cross-correlation measurement (7 ps), and the suggestion to explain the failure by the array geometry was refuted by the same measurement. A fourth session was run after the geometry was corrected from yOz to xOz; its earlier reasoning had been built on the yOz assumption, which is why that advice is recorded in the notes but is not used anywhere in the paper. One AI suggestion of a physical mechanism - that a fixed background plus a weak real echo can mimic a second wall - was taken seriously enough to be turned into the quantitative counter-model of Section 11.6, which is the one place where an AI hint changed a conclusion, and it changed it in the direction of less claim rather than more.
+
+## C. Audit trail
+The accompanying repository contains, for every claim, the script, its JSON output and the figure. The mapping from claim to script is Table A2. The public repository is at github.com/calendar0917/mcm2027-gpr; the raw 778 MB data set is not included, only the derived numbers, the code and the text.
+AI-assisted scripts computed the numerical results and generated the figures from the data; no result was fabricated and no reference was invented. References were checked against the published record by the authors.
+
+# Appendix A. Code and Artefact Inventory
+All scripts are Python 3 with NumPy and SciPy only, single process, and run against the data set described in Section 2. Each row gives the script, what it establishes, and the artefact that stores its numbers.
+[TABLE] Table A2. Claim-to-script map. Every number in the paper appears in one of these artefacts.
+  | script | establishes | artefact
+  | `read_dat.py` | reads the .dat packet layout: 3 packets x 8 channels x 16000 samples = 48000 per channel = 12 periods of 4000 | -
+  | `gload.py`, `gload3.py` | group loading, packet selection, period alignment | -
+  | `geo_att3.py` | 8 x 16 staggered geometry, channel 27 transmitter, 5 cm staging | -
+  | `q1_report.py` | per-channel delay/gain, geometric consistency, ranging on 20 groups | `q1-numbers.json`
+  | `q1_selfcheck.py` | coherence and coherent gain before/after calibration | `q1-selfcheck.json`
+  | `q1suppress.py` | direct-wave suppression variants | `q1-numbers.json`
+  | `envmig.py` | envelope back-projection operator, zero point 0.114 m | -
+  | `q21_gaincheck.py` | range-dependent gain factors and peak ratios | `q21-gaincheck.json`
+  | `q25_inject.py` | synthetic injection self-test and detection floor | `q25-inject.json`
+  | `q25_rmse.py` | migration bias and de-biased RMSE on 20 known distances | `q25-rmse.json`
+  | `q25_xcorr.py` | per-channel echo delay residual (7 ps) and reproducibility | `q25-xcorr.json`
+  | `q25_scene.py` | absolute profiles, peak catalogue, same-batch differential | `q25-scene.json`
+  | `q25_maps.py` | 2-D sections and ridge fits (strike angles) | `q25-maps.json`
+  | `q25_vol3d.py` | 3-D back-projection volumes and band statistics | `q25-vol3d.json`
+  | `q26_cohgain.py` | cross-shot coherence gain in three bands | `q26-cohgain.json`
+  | `q26_cohgain2.py` | positive/negative control for the coherence metric | `q26-cohgain-ctrl.json`
+  | `q27_curv.py` | wavefront-curvature test (not supported by these bands) | `q27-curv.json`
+  | `t1b_control.py` | stage-position positive and negative control (60.0 +- 8.1 cm) | `t1-control.json`
+  | `paper_figs.py` | figures for the paper (Figures 1-11) | `figures/*.png`
+[TABLE] Table A3. Complete per-channel calibration parameters (63 live receivers; channel 27 is the transmitter and is excluded). τ_i is the delay correction in ns, g_i the gain correction in dB. Source: `notes/r6-caltable.json`.
+  | ch | τ_i (ns) | g_i (dB) | ch | τ_i (ns) | g_i (dB)
+  | 0 | 0.555 | 6.58 | 1 | 0.013 | 6.72
+  | 2 | 0.025 | 5.72 | 3 | 0.488 | 1.15
+  | 4 | 0.465 | 0.85 | 5 | 0.018 | 5.89
+  | 6 | 0.505 | 6.41 | 7 | 0.551 | 7.16
+  | 8 | 0.757 | 1.58 | 9 | 0.693 | -0.94
+  | 10 | 0.672 | -4.35 | 11 | 0.713 | -9.95
+  | 12 | 0.201 | -2.65 | 13 | 0.731 | -0.38
+  | 14 | 0.967 | 7.86 | 15 | 0.769 | 2.56
+  | 16 | 0.483 | 0.40 | 17 | 0.026 | -2.21
+  | 18 | -0.302 | -6.29 | 19 | -0.493 | -12.83
+  | 20 | -0.174 | -13.15 | 21 | -0.391 | -5.19
+  | 22 | 0.250 | -1.11 | 23 | 0.494 | 0.99
+  | 24 | 0.543 | -5.35 | 25 | 0.236 | -8.27
+  | 26 | -0.003 | -13.67 | 28 | 0.037 | -14.42
+  | 29 | 0.233 | -8.35 | 30 | 0.978 | 1.36
+  | 31 | 0.488 | -4.95 | 32 | 0.497 | -2.82
+  | 33 | 0.279 | -2.36 | 34 | 0.183 | -7.43
+  | 35 | 0.017 | -14.32 | 36 | 0.000 | -15.31
+  | 37 | 0.070 | -9.37 | 38 | 0.280 | -3.49
+  | 39 | 0.495 | -2.35 | 40 | 0.490 | 1.00
+  | 41 | 0.298 | -2.30 | 42 | -0.221 | -5.38
+  | 43 | 0.309 | -10.27 | 44 | 0.422 | -6.66
+  | 45 | 0.380 | -1.51 | 46 | 0.476 | 0.88
+  | 47 | 0.547 | 7.61 | 48 | 1.013 | 3.93
+  | 49 | 1.014 | 4.54 | 50 | 0.044 | 4.21
+  | 51 | 0.968 | -3.92 | 52 | 0.982 | -4.67
+  | 53 | 0.476 | 4.36 | 54 | 0.484 | 3.93
+  | 55 | 1.022 | 2.25 | 56 | 0.629 | 10.84
+  | 57 | 0.744 | 11.32 | 58 | 1.160 | 7.56
+  | 59 | 1.002 | 3.51 | 60 | 1.056 | 7.75
+  | 61 | 0.748 | 12.65 | 62 | 0.710 | 15.48
+  | 63 | 1.229 | 14.91 |  |  | 
+The evidence for A and B is not equally strong, and Section 14.4 makes the difference explicit. They rest on different kinds of evidence and the difference in strength is a difference in kind, not in degree: A is the only quantity that distinguishes the wall scene from the metal scene at all. The 1.23 m ridge fails that test: it is strongest in the empty field and is reproduced by a model that contains no second wall. A also fails the direct coherence test; that is why its depth carries an error bar and is reported as an estimate of a feature rather than a resolved surface.
+The core operator is short enough to reproduce in full. In `envmig.py`, the section value at a point (x, y) for receiver row r and shot j is
+`tau = (sqrt((x-tx)^2 + y^2 + (rz-tz)^2) + sqrt((x-rx)^2 + y^2))/c`
+`v = z[ch][floor(tau*fs) % N]*(1-frac) + z[ch][(floor(tau*fs)+1) % N]*frac`
+`acc += abs(v)`
+with `tx` and `rx` translated by the stage position x_j = x_0 + 0.05 j of the shot. The zero point of (2) is added to the reported depth, and the range gain of (3) multiplies `v` when it is enabled. The number of free parameters in the operator is therefore one: the zero point, and it is measured on twenty groups with a known answer before it is used.

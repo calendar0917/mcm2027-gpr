@@ -32,7 +32,7 @@ for ch in range(64):
 for a,xl,yl in ((ax[0],'frequency (GHz)','gain (dB)'),(ax[1],'frequency (GHz)','phase (rad, unwrapped)')):
     a.set_xlabel(xl); a.set_ylabel(yl); a.grid(alpha=.25)
 fig.suptitle('Per-channel complex calibration response $K_i(f)$ (63 live channels)', fontsize=8)
-fig.tight_layout(); fig.savefig('figures/fig9_calresponse.png', dpi=150); plt.close(fig)
+fig.tight_layout(); fig.savefig('figures/fig9_calresponse.png', dpi=300); plt.close(fig)
 
 # before/after waveform and spectrum for representative channel 36
 X, _ = load_group('附件2-测距数据/空场数据', 'data1', nper=3)
@@ -51,5 +51,5 @@ for a, dat, lab, c in ((ax[1,0], x[ch,:NPS],'raw','C0'),(ax[1,1], xc[ch,:NPS],'c
     a.set_xlabel('frequency (GHz)'); a.set_ylabel('|X(f)| (dB)'); a.grid(alpha=.25)
     a.set_title('(b)/(c) spectrum, '+lab)
 ax[0,1].axis('off')
-fig.tight_layout(); fig.savefig('figures/fig10_beforeafter.png', dpi=150); plt.close(fig)
+fig.tight_layout(); fig.savefig('figures/fig10_beforeafter.png', dpi=300); plt.close(fig)
 print('wrote 2 figures and 63-row table', flush=True)

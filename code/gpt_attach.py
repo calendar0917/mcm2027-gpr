@@ -66,7 +66,7 @@ STATE = """(() => {
   const boxOf = e => e.closest('div.block-BQZwFn') || e.parentElement || e;
   const ass = aud.filter(e => role(e) === 'assistant');
   const last = ass[ass.length - 1] || null;
-  const ed = document.querySelector('div.ProseMirror');
+  const ed = ([...document.querySelectorAll('div.ProseMirror')].find(function(e){return e.offsetParent!==null && e.getBoundingClientRect().width>0;})||document.querySelector('div.ProseMirror'));
   const stop = [...document.querySelectorAll('button')].some(b => {
     const l = (b.getAttribute('aria-label') || b.innerText || '').trim();
     const hit = /^(Stop|Stop streaming|停止|停止生成|停止流式传输)$/.test(l) ||
@@ -138,7 +138,7 @@ def main():
         c.call('Page.navigate', {'url': 'https://chatgpt.com/'})
         for _ in range(60):
             time.sleep(2)
-            if c.js("!!document.querySelector('div.ProseMirror')"):
+            if c.js("!!([...document.querySelectorAll('div.ProseMirror')].find(function(e){return e.offsetParent!==null && e.getBoundingClientRect().width>0;})||document.querySelector('div.ProseMirror'))"):
                 break
     st = c.js(STATE) or {}
     print('start: assistant=%d files=%s' % (st.get('n_assistant', 0), st.get('n_files')),
@@ -150,7 +150,7 @@ def main():
     for f in a.attach:
         attach(c, f)
 
-    c.js("document.querySelector('div.ProseMirror').focus()")
+    c.js("([...document.querySelectorAll('div.ProseMirror')].find(function(e){return e.offsetParent!==null && e.getBoundingClientRect().width>0;})||document.querySelector('div.ProseMirror')).focus()")
     c.key('a', 'KeyA', 65, 2)
     c.key('Backspace', 'Backspace', 8)
     time.sleep(0.3)
@@ -158,7 +158,7 @@ def main():
         c.call('Input.insertText', {'text': prompt[i:i + 6000]})
         time.sleep(0.05)
     time.sleep(0.5)
-    n = c.js("(document.querySelector('div.ProseMirror')||{}).innerText.length")
+    n = c.js("(([...document.querySelectorAll('div.ProseMirror')].find(function(e){return e.offsetParent!==null && e.getBoundingClientRect().width>0;})||document.querySelector('div.ProseMirror'))||{}).innerText.length")
     print('composer chars: %s (prompt %d)' % (n, len(prompt)), flush=True)
     if not n or abs(n - len(prompt)) > 0.10 * len(prompt) + 50:
         sys.exit('composer does not hold the prompt')

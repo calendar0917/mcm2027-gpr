@@ -328,7 +328,9 @@ class Doc:
                     s -= 0.2
                 ww = wchars(chars, s)
                 x = xx + (cell[ci] - ww) / 2 if (ci or ri == 0) else xx + 0.04
-                draw(self.page.fig, x, self.page.y - fs * 0.30 / 72.0, chars, s)
+                # baseline at 0.62 of the row height below the row top: the glyph body
+                # (cap height ~0.70 em) then sits centred inside the row
+                draw(self.page.fig, x, self.page.y - rh * 0.62, chars, s)
                 xx += cell[ci]
             self.page.y -= rh
             if ri == 0:
@@ -378,7 +380,7 @@ class Doc:
             chars = [(c, 0, style) for c in t]
             self.need(sz * 1.6 / 72.0)
             draw(self.page.fig, ML, self.page.y - sz * 0.3 / 72.0, chars, sz)
-            self.page.y -= sz * (gap / 10.0) / 72.0
+            self.page.y -= sz * gap / 72.0
 
     def finish(self):
         self.page.flush(self.n)
@@ -398,7 +400,8 @@ def render(content, out, toc_pages=None):
     for item in content:
         k = item[0]
         if k == 'front':
-            d.front_page(item[1], title=item[2] if len(item) > 2 else None)
+            d.front_page(item[1], title=item[2] if len(item) > 2 else None,
+                         gap=(item[3] if len(item) > 3 else 1.5))
         elif k == 'title':
             d.page.y -= 0.1 * CM
             for t in item[1].split('\n'):

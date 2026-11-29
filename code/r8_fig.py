@@ -13,5 +13,5 @@ for r,scene in enumerate(('wall','metal')):
         a.set_xlabel(xl); a.set_ylabel(yl)
         if r==0: a.set_title(('XY','XZ','YZ')[c]+' wall')
         else: a.set_title(('XY','XZ','YZ')[c]+' metal')
-fig.tight_layout(); fig.savefig('figures/fig11_3d_orthogonal.png',dpi=150); plt.close(fig)
+fig.tight_layout(); fig.savefig('figures/fig11_3d_orthogonal.png',dpi=300); plt.close(fig)
 print('ok')

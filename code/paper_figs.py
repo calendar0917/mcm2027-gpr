@@ -11,7 +11,7 @@ from scipy.signal import hilbert
 FS = 4e9; C0 = 3e8
 OUT = 'figures'
 plt.rcParams.update({'font.size': 8, 'axes.titlesize': 8.5, 'legend.fontsize': 7,
-                     'axes.grid': True, 'grid.alpha': .25, 'figure.dpi': 150})
+                     'axes.grid': True, 'grid.alpha': .25, 'figure.dpi': 300})
 
 # ---------------- F1: resolution of the compressed profile
 Z = np.load('scratch/q25_z20.npy')
